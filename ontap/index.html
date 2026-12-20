@@ -22,11 +22,11 @@
     <header class="head">
       <div class="stars" aria-hidden="true">⭐⭐⭐</div>
       <h1>ÔN TẬP CUỐI HỌC KÌ I<br>TOÁN LỚP 1</h1>
-      <p class="sub">Phụ huynh chọn một đề cho bé làm nhé!<br>Mỗi đề có giọng cô giáo đọc từng câu.</p>
+      <p class="sub">Phụ huynh chọn một đề và trang cho bé làm nhé!<br>Mỗi đề có Trang 1 và Trang 2, chấm điểm riêng từng trang.</p>
     </header>
     <div class="exam-cards" id="examCards"></div>
     <p class="save-note">💾 Bài làm của bé được tự động lưu trên máy này, đổi đề hay tắt trang cũng không bị mất.</p>
-    <p class="home-note">Mẹo: gửi thẳng link từng đề, ví dụ thêm <b>#de-2</b> vào cuối địa chỉ trang.</p>
+    <p class="home-note">Mẹo: gửi thẳng link từng trang, ví dụ thêm <b>#de-2</b> (Trang 1) hoặc <b>#de-2-trang-2</b> vào cuối địa chỉ trang.</p>
   </section>
 
   <section id="examView" hidden>
@@ -36,6 +36,7 @@
       <p class="sub">Lớp 1 · Bé làm bài trực tiếp trên trang này nhé!</p>
       <button class="greet" id="greetBtn" type="button"></button>
       <p class="save-note">💾 Bài làm của bé được tự động lưu trên máy này.</p>
+      <nav class="page-tabs" id="pageTabs" aria-label="Chọn trang của đề"></nav>
     </header>
 
     <div class="progress" aria-live="polite">
@@ -44,13 +45,14 @@
       <span aria-hidden="true">⭐</span>
     </div>
 
-    <h2 class="part">PHẦN I: TRẮC NGHIỆM</h2>
-    <p class="part-note">Khoanh vào chữ cái đứng trước câu trả lời đúng.<br>Bé chạm vào đáp án A, B, C hoặc D nhé!</p>
-    <div id="mcqList"></div>
+    <div id="part1Wrap">
+      <h2 class="part">PHẦN I: TRẮC NGHIỆM</h2>
+      <p class="part-note">Khoanh vào chữ cái đứng trước câu trả lời đúng.<br>Bé chạm vào đáp án A, B, C hoặc D nhé!</p>
+      <div id="mcqList"></div>
+    </div>
 
-    <h2 class="part">PHẦN II: TỰ LUẬN</h2>
-    <div id="bai1Wrap"></div>
-    <div id="bai2Wrap"></div>
+    <h2 class="part" id="part2Title">PHẦN II: TỰ LUẬN</h2>
+    <div id="sectionsWrap"></div>
 
     <div class="submit-zone">
       <button class="submit" id="submitBtn" type="button">🌟 Nộp bài – Cô chấm điểm 🌟</button>
@@ -60,6 +62,7 @@
         <p class="msg" id="resultMsg"></p>
         <div class="result-actions">
           <button class="again" id="againBtn" type="button">🔄 Làm lại từ đầu</button>
+          <a class="back-home" id="otherPageLink" href="#de-1-trang-2">📄 Làm tiếp Trang 2</a>
           <a class="back-home" href="#chon-de">🏠 Chọn đề khác</a>
         </div>
       </div>

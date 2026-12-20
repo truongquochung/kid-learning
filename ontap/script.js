@@ -204,18 +204,292 @@
     }
   };
 
-  function examTotal(ex){
-    function count(sec){
-      if (sec.type === 'chain') return sec.answers.length;
-      if (sec.type === 'match') return sec.cars.length;
-      return sec.items.length;
+
+  /* ================================================================
+     TRANG 2 (Bài 3–8/9) của 5 đề — chấm riêng từng trang.
+     Đáp án đã đối chiếu đề gốc; chỗ nhiều đáp án đúng thì answers
+     chứa tất cả, không chấm oan.
+     ================================================================ */
+  var TRANG2 = {
+    1: { audio:'audio/de1-trang2/', sections:[
+      { num:3, title:'Bài 3: Nối phép tính có kết quả giống nhau. 🐝🌸',
+        hint:'Chạm vào phép tính ở hàng trên, rồi chạm phép tính ở hàng dưới có kết quả giống nhau.',
+        type:'matchExpr',
+        left:['4 + 2 + 1','5 + 2 + 3','2 + 1 + 2','1 + 3 + 2'],
+        right:['8 − 1 − 2','9 − 2','10 − 0','10 − 4'],
+        answers:[1,2,0,3] },
+      { num:4, title:'Bài 4: Đúng ghi Đ, sai ghi S vào ô trống.',
+        hint:'Chạm vào ô trống rồi chọn Đ nếu đúng, S nếu sai.',
+        type:'fill', kind:'ds', wide:true, items:[
+        { before:'a. Số nhỏ nhất có một chữ số là 0.', after:'', answers:['Đ'] },
+        { before:'b. Số lớn nhất có một chữ số là 9.', after:'', answers:['Đ'] },
+        { before:'c. Có 3 số lớn hơn 3 và nhỏ hơn 5.', after:'', answers:['S'] },
+        { before:'d. 4 − 2 + 2 < 8', after:'', answers:['Đ'] },
+        { before:'e. 3 + 3 > 1 + 5', after:'', answers:['S'] },
+        { before:'g. 5 + 3 = 4 + 3', after:'', answers:['S'] }
+      ]},
+      { num:5, title:'Bài 5: Số?',
+        hint:'Giúp bạn nhỏ đến được chỗ món quà nhé! 🎁 Chạm ô tròn rồi chọn số.',
+        type:'chain', icon:'🎁',
+        nodes:[{v:1},{op:3,ans:4},{op:2,ans:6},{op:-1,ans:5},{op:3,ans:8},
+               {op:2,v:10},{op:-1,ans:9},{op:-3,ans:6},{op:0,ans:6},
+               {op:1,ans:7},{op:-4,ans:3},{op:6,ans:9},{op:-1,ans:8},
+               {op:-7,ans:1},{op:-1,ans:0}] },
+      { num:6, title:'Bài 6: Viết phép tính phù hợp với hình.',
+        hint:'Chạm vào từng ô rồi chọn số hoặc dấu để viết phép tính.',
+        type:'equation', items:[
+        { picture:'hedgehog', label:'4 con nhím và 3 con cáo',
+          accepts:[[4,'+',3,7],[3,'+',4,7]] },
+        { picture:'melon', label:'3 miếng dưa hấu còn nguyên và 3 vỏ dưa đã ăn',
+          accepts:[[6,'−',3,3],[3,'+',3,6]] }
+      ]},
+      { num:7, title:'Bài 7: Điền dấu + ; − thích hợp vào ô trống.',
+        hint:'Chạm vào ô trống rồi chọn dấu cộng hoặc dấu trừ.',
+        type:'opsign', items:[
+        { tokens:[3,null,2,null,4,'=',9], answers:['+','+'] },
+        { tokens:[5,null,2,null,3,'=',4], answers:['+','−'] },
+        { tokens:[6,null,2,null,3,'=',1], answers:['−','−'] },
+        { tokens:[9,null,3,null,2,'=',8], answers:['−','+'] }
+      ]},
+      { num:8, title:'Bài 8: Hình dưới đây có:',
+        hint:'Đếm thật kỹ rồi điền số vào ô trống nhé!',
+        type:'fill', picture:'countShapes1', items:[
+        { before:'', after:'hình vuông.', answers:[3] },
+        { before:'', after:'hình chữ nhật.', answers:[2,3] },
+        { before:'', after:'hình tam giác.', answers:[2] },
+        { before:'', after:'khối lập phương.', answers:[7] }
+      ]}
+    ]},
+    2: { audio:'audio/de2-trang2/', sections:[
+      { num:3, title:'Bài 3: Điền số thích hợp vào chỗ trống. 🚂',
+        hint:'Đoàn tàu chở các số đếm cách nhau 2. Chạm vào ô trống rồi chọn số.',
+        type:'fill', items:[
+        { before:'🚂 1 · 3 · 5 ·', after:'· 9', answers:[7] },
+        { before:'🚂 0 · 2 ·', after:'· 6 · 8', answers:[4] }
+      ]},
+      { num:4, title:'Bài 4: Hãy lập các phép tính đúng từ các số và dấu phép tính sau: 4, 5, 9, +, −',
+        hint:'Lập đủ 4 phép tính đúng, thứ tự nào cũng được. Chạm vào từng ô để chọn số hoặc dấu.',
+        type:'makeEq', numbers:[4,5,9], rows:4 },
+      { num:5, title:'Bài 5: Điền dấu > ; < ; = thích hợp vào ô trống. 🐸',
+        hint:'Chạm vào ô trống rồi chọn dấu đúng.',
+        type:'fill', kind:'sign', items:[
+        { before:'6 + 2', after:'9 − 5', answers:['>'] },
+        { before:'5 + 3 + 1', after:'10 − 1', answers:['='] },
+        { before:'10 − 3 − 4', after:'7 − 4', answers:['='] },
+        { before:'8 − 1', after:'7 − 0', answers:['='] },
+        { before:'3 + 2', after:'2 + 2', answers:['>'] },
+        { before:'4 + 1', after:'1 + 1 + 3', answers:['='] }
+      ]},
+      { num:6, title:'Bài 6: Sắp xếp các số sau theo thứ tự:',
+        hint:'Chạm các số theo đúng thứ tự nhé. Chạm lại số đã chọn để bỏ ra.',
+        type:'sort', items:[
+        { label:'a. Từ lớn đến bé: 4; 6; 1; 5; 3', numbers:[4,6,1,5,3], answer:[6,5,4,3,1] },
+        { label:'b. Từ bé đến lớn: 7; 2; 4; 5; 0', numbers:[7,2,4,5,0], answer:[0,2,4,5,7] },
+        { label:'c. Từ lớn đến bé: 9; 5; 3; 8; 6', numbers:[9,5,3,8,6], answer:[9,8,6,5,3] },
+        { label:'d. Từ bé đến lớn: 1; 5; 3; 7; 4', numbers:[1,5,3,7,4], answer:[1,3,4,5,7] }
+      ]},
+      { num:7, title:'Bài 7: Viết phép tính thích hợp.',
+        hint:'Chạm vào từng ô rồi chọn số hoặc dấu để viết phép tính.',
+        type:'equation', items:[
+        { label:'Nam có 8 bút chì, Nam tặng bạn 2 bút chì. Nam còn lại mấy bút chì? ✏️',
+          accepts:[[8,'−',2,6]] },
+        { label:'Lan gấp 3 ngôi sao, Mai gấp 5 ngôi sao. Cả hai bạn gấp mấy ngôi sao? ⭐',
+          accepts:[[3,'+',5,8],[5,'+',3,8]] }
+      ]},
+      { num:8, title:'Bài 8: Số?',
+        hint:'Trong mỗi tháp, số ở trên bằng hai số ở dưới cộng lại. Chạm ô trống rồi chọn số.',
+        type:'tower', towers:[
+        { bottom:[3,1,5], order:['midL','midR','top'], answers:[4,6,10] },
+        { bottom:[2,3,1], order:['midL','midR','top'], answers:[5,4,9] },
+        { bottom:[2,null,3], mid:[4,null], order:['botM','midR','top'], answers:[2,5,9] },
+        { bottom:[null,1,null], mid:[3,null], top:7, order:['midR','botL','botR'], answers:[4,2,3] }
+      ]}
+    ]},
+    3: { audio:'audio/de3-trang2/', sections:[
+      { num:3, title:'Bài 3: Điền số thích hợp vào chỗ trống. 🍄',
+        hint:'Chạm vào ô trống rồi chọn số đúng.',
+        type:'fill', items:[
+        { before:'3 =', after:'− 3', answers:[6] },
+        { before:'4 −', after:'= 0', answers:[4] },
+        { before:'', after:'+ 1 = 8 − 5', answers:[2] },
+        { before:'5 + 5 = 10 −', after:'', answers:[0] }
+      ]},
+      { num:4, title:'Bài 4: Sắp xếp các số 3; 7; 8; 5; 1 theo thứ tự:',
+        hint:'Chạm các số theo đúng thứ tự nhé. Chạm lại số đã chọn để bỏ ra.',
+        type:'sort', items:[
+        { label:'a. Từ bé đến lớn', numbers:[3,7,8,5,1], answer:[1,3,5,7,8] },
+        { label:'b. Từ lớn đến bé', numbers:[3,7,8,5,1], answer:[8,7,5,3,1] }
+      ]},
+      { num:5, title:'Bài 5: Điền dấu > ; < ; = thích hợp vào chỗ chấm.',
+        hint:'Chạm vào ô trống rồi chọn dấu đúng.',
+        type:'fill', kind:'sign', items:[
+        { before:'4 + 5', after:'8', answers:['>'] },
+        { before:'7 − 4', after:'8 − 4', answers:['<'] },
+        { before:'5 + 3 − 2', after:'8 − 0 − 2', answers:['='] },
+        { before:'10', after:'7 + 2', answers:['>'] },
+        { before:'3 + 6', after:'6 + 3', answers:['='] },
+        { before:'10 − 1 − 3', after:'9 − 1 − 1', answers:['<'] }
+      ]},
+      { num:6, title:'Bài 6: Số?',
+        hint:'Đi theo chuỗi quả dâu rồi chuỗi củ cà rốt nhé! 🍓🥕',
+        type:'chains', chains:[
+        { icon:'🍓', nodes:[{v:10},{op:-3,ans:7},{op:-5,ans:2},{op:2,ans:4},{op:0,ans:4},{op:4,ans:8}] },
+        { icon:'🥕', nodes:[{ans:1},{op:8,ans:9},{op:-3,ans:6},{op:-1,ans:5},{op:3,ans:8},{op:2,v:10}] }
+      ]},
+      { num:7, title:'Bài 7: Viết phép tính thích hợp.',
+        hint:'Chạm vào từng ô rồi chọn số hoặc dấu để viết phép tính.',
+        type:'equation', items:[
+        { picture:'birds', label:'4 con chim đang bay và 4 con chim trên cành',
+          accepts:[[4,'+',4,8]] },
+        { picture:'pigsPen', label:'3 con lợn trong chuồng và 1 con lợn ở ngoài',
+          accepts:[[3,'+',1,4],[1,'+',3,4]] }
+      ]},
+      { num:8, title:'Bài 8: Số?',
+        hint:'Điền số vào ô trống sao cho hàng ngang và hàng dọc đều đúng.',
+        type:'cross', crosses:[
+        { rows:[
+          [null,'',null],
+          ['+','', '−'],
+          [7,'+',1,'−',null,'=',5],
+          ['=','', '='],
+          [8,'',3]
+        ], answers:[7,6,3] }
+      ]},
+      { num:9, title:'Bài 9: Hình dưới đây có:',
+        hint:'Đếm thật kỹ, cả những hình ghép từ hình nhỏ nhé!',
+        type:'fill', picture:'trapezoid', items:[
+        { before:'', after:'hình tam giác.', answers:[5] },
+        { before:'', after:'hình vuông.', answers:[0] }
+      ]}
+    ]},
+    4: { audio:'audio/de4-trang2/', sections:[
+      { num:3, title:'Bài 3: Điền số thích hợp vào ô trống.',
+        hint:'Chạm vào ô trống rồi chọn số đúng.',
+        type:'fill', items:[
+        { before:'8 −', after:'= 4', answers:[4] },
+        { before:'9 −', after:'= 6', answers:[3] },
+        { before:'6 +', after:'= 5 + 5', answers:[4] },
+        { before:'1 +', after:'= 9 − 3', answers:[5] },
+        { before:'1 + 8 =', after:'+ 2', answers:[7] },
+        { before:'2 + 8 =', after:'+ 6', answers:[4] }
+      ]},
+      { num:4, title:'Bài 4: Hãy lập các phép tính đúng từ các số và dấu phép tính sau: 1, 6, 7, +, −',
+        hint:'Lập đủ 4 phép tính đúng, thứ tự nào cũng được. Chạm vào từng ô để chọn số hoặc dấu.',
+        type:'makeEq', numbers:[1,6,7], rows:4 },
+      { num:5, title:'Bài 5: Sắp xếp các số 5; 2; 8; 4; 0 theo thứ tự:',
+        hint:'Chạm các số theo đúng thứ tự nhé. Chạm lại số đã chọn để bỏ ra.',
+        type:'sort', items:[
+        { label:'a. Từ bé đến lớn', numbers:[5,2,8,4,0], answer:[0,2,4,5,8] },
+        { label:'b. Từ lớn đến bé', numbers:[5,2,8,4,0], answer:[8,5,4,2,0] }
+      ]},
+      { num:6, title:'Bài 6: Điền số thích hợp vào ô trống.',
+        hint:'Điền số vào ô trống sao cho hàng ngang và hàng dọc đều đúng. 🐝',
+        type:'cross', crosses:[
+        { rows:[
+          [null,'',null],
+          ['+','', '−'],
+          [6,'+',3,'−',null,'=',5],
+          ['=','', '='],
+          [7,'',2]
+        ], answers:[4,6,4] },
+        { rows:[
+          [null,'',null],
+          ['+','', '−'],
+          [4,'+',2,'−',null,'=',3],
+          ['=','', '='],
+          [9,'',5]
+        ], answers:[7,8,3] }
+      ]},
+      { num:7, title:'Bài 7: Viết phép tính thích hợp.',
+        hint:'Chạm vào từng ô rồi chọn số hoặc dấu để viết phép tính.',
+        type:'equation', items:[
+        { label:'Có 4 cây cam, trồng thêm 3 cây cam. Có tất cả mấy cây cam? 🍊',
+          accepts:[[4,'+',3,7],[3,'+',4,7]] },
+        { picture:'appleTree', label:'Cây táo có 5 quả trên cây và 1 quả dưới gốc',
+          accepts:[[5,'+',1,6],[1,'+',5,6]] }
+      ]},
+      { num:8, title:'Bài 8: Số?',
+        hint:'Đọc kỹ đề rồi điền số còn thiếu nhé! 🐔',
+        type:'fill', wide:true, items:[
+        { before:'Con gà mái nhà Hà đẻ được 10 quả trứng. Ngày đầu nhà Hà ăn 3 quả trứng, ngày thứ hai nhà Hà ăn 4 quả trứng. Vậy nhà Hà còn lại',
+          after:'quả trứng.', answers:[3] }
+      ]}
+    ]},
+    5: { audio:'audio/de5-trang2/', sections:[
+      { num:3, title:'Bài 3: Điền số thích hợp vào chỗ trống.',
+        hint:'Có ý có nhiều số điền được, bé chọn một số đúng là được nhé!',
+        type:'fill', items:[
+        { before:'6 + 0 > 5 +', after:'', answers:[0] },
+        { before:'8 − 5 < 6 −', after:'', answers:[0,1,2] },
+        { before:'3 + 3 > 2 +', after:'', answers:[0,1,2,3] },
+        { before:'1 +', after:'< 5 − 3', answers:[0] },
+        { before:'7 − 6 < 2 −', after:'', answers:[0] },
+        { before:'', after:'− 4 > 6 − 4', answers:[7,8,9,10] }
+      ]},
+      { num:4, title:'Bài 4: Tô màu vào ngôi sao đứng trước những phép tính đúng. ⭐',
+        hint:'Chạm ngôi sao để tô màu phép tính đúng. Phép tính sai thì đừng tô nhé!',
+        type:'stars', items:[
+        { expr:'4 + 2 + 1 = 7', answer:true },
+        { expr:'8 − 3 − 1 = 5', answer:false },
+        { expr:'10 − 2 + 1 = 9', answer:true },
+        { expr:'4 + 1 + 0 = 5', answer:true },
+        { expr:'9 − 3 − 2 = 4', answer:true },
+        { expr:'2 + 5 − 3 = 2', answer:false }
+      ]},
+      { num:5, title:'Bài 5: Sắp xếp các số sau theo thứ tự: 🚂',
+        hint:'Chạm các số theo đúng thứ tự nhé. Chạm lại số đã chọn để bỏ ra.',
+        type:'sort', items:[
+        { label:'a. Từ lớn đến bé: 3; 9; 1; 6; 8', numbers:[3,9,1,6,8], answer:[9,8,6,3,1] },
+        { label:'b. Từ bé đến lớn: 0; 5; 2; 4; 7', numbers:[0,5,2,4,7], answer:[0,2,4,5,7] }
+      ]},
+      { num:6, title:'Bài 6: Nối số thích hợp vào ô trống.',
+        hint:'Các số cho sẵn là 6, 7, 8, 9. Chạm ô trống rồi chọn số đúng. 🐵',
+        type:'fill', kind:'picknum', options:[6,7,8,9], items:[
+        { before:'3 + 5 >', after:'', answers:[6,7] },
+        { before:'4 + 2 + 1 <', after:'', answers:[8,9] },
+        { before:'10 − 1 − 1 =', after:'', answers:[8] }
+      ]},
+      { num:7, title:'Bài 7: Viết phép tính thích hợp.',
+        hint:'Chạm vào từng ô rồi chọn số hoặc dấu để viết phép tính.',
+        type:'equation', items:[
+        { picture:'bananas', label:'4 quả chuối nguyên và 4 quả chuối đã bóc vỏ',
+          accepts:[[4,'+',4,8]] },
+        { picture:'oranges', label:'7 quả cam và 2 quả dâu',
+          accepts:[[7,'+',2,9],[2,'+',7,9]] }
+      ]},
+      { num:8, title:'Bài 8: Điền số thích hợp vào ô trống sao cho các số ở 3 ô liên tiếp cộng với nhau bằng 7.',
+        hint:'Chạm vào ô trống rồi chọn số. Ba ô kề nhau bất kỳ cộng lại đều bằng 7 nhé! 🦉',
+        type:'sequence', given:{0:1, 2:2}, length:11,
+        answers:[4,1,4,2,1,4,2,1,4] }
+    ]}
+  };
+  Object.keys(TRANG2).forEach(function(k){ EXAMS[k].trang2 = TRANG2[k]; });
+
+  function sectionCount(sec){
+    if (sec.type === 'chain' || sec.nodes) return sec.nodes ? sec.nodes.filter(function(n){ return n.ans !== undefined; }).length : sec.answers.length;
+    if (sec.type === 'chains') return sec.chains.reduce(function(s,c){ return s + sectionCount(c); }, 0);
+    if (sec.type === 'match') return sec.cars.length;
+    if (sec.type === 'matchExpr') return sec.left.length;
+    if (sec.type === 'makeEq') return sec.rows;
+    if (sec.type === 'tower') return sec.towers.reduce(function(s,t){ return s + t.answers.length; }, 0);
+    if (sec.type === 'cross') return sec.crosses.reduce(function(s,c){ return s + c.answers.length; }, 0);
+    if (sec.type === 'sequence') return sec.answers.length;
+    if (sec.type === 'opsign') return sec.items.reduce(function(s,i){ return s + i.answers.length; }, 0);
+    return sec.items.length;
+  }
+
+  function examTotal(ex, page){
+    if (page === 2){
+      return ex.trang2.sections.reduce(function(sum, sec){
+        return sum + sectionCount(sec);
+      }, 0);
     }
-    return ex.mcq.length + count(ex.bai1) + count(ex.bai2);
+    return ex.mcq.length + sectionCount(ex.bai1) + sectionCount(ex.bai2);
   }
 
   /* Cho script kiểm chứng chạy bằng Node (không ảnh hưởng trình duyệt) */
   if (typeof module !== 'undefined' && module.exports){
-    module.exports = { EXAMS: EXAMS, examTotal: examTotal };
+    module.exports = { EXAMS: EXAMS, TRANG2: TRANG2, examTotal: examTotal, sectionCount: sectionCount };
     return;
   }
 
@@ -344,6 +618,7 @@
 
   /* ---------------- Trạng thái bài làm ---------------- */
   var currentExam = null;
+  var currentPage = 1;
   var controllers = [];   /* mỗi ý một controller: {done(), correct(), show(), reset(), get(), set()} */
   var mcqControllers = [];
   var graded = false;
@@ -358,31 +633,44 @@
   function loadStore(){
     try {
       var raw = window.localStorage.getItem(STORAGE_KEY);
-      if (!raw) return { lastExam: null, exams: {} };
+      if (!raw) return { lastExam: null, lastPage: 1, exams: {} };
       var data = JSON.parse(raw);
       if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('bad');
       if (!data.exams || typeof data.exams !== 'object' || Array.isArray(data.exams)) data.exams = {};
       if (!EXAMS[data.lastExam]) data.lastExam = null;
+      if (data.lastPage !== 2) data.lastPage = 1;
       return data;
     } catch (e) {
-      return { lastExam: null, exams: {} };
+      return { lastExam: null, lastPage: 1, exams: {} };
     }
   }
   function saveStore(store){
     try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); }
     catch (e) { /* trình duyệt chặn lưu: trang vẫn chạy, chỉ không nhớ bài */ }
   }
-  function savedExam(n){
-    var rec = loadStore().exams[String(n)];
-    if (!rec || typeof rec !== 'object' || !Array.isArray(rec.picks)) return null;
-    if (rec.picks.length !== examTotal(EXAMS[n])) return null;
+  /* Bản cũ lưu exams[n] = {picks,...} cho Trang 1; bản mới exams[n].trang1/trang2.
+     Đọc được cả hai để bài Trang 1 đã lưu không bị mất khi nâng cấp. */
+  function pageRecord(store, n, page){
+    var rec = store.exams[String(n)];
+    if (!rec || typeof rec !== 'object') return null;
+    if (Array.isArray(rec.picks)) return page === 1 ? rec : null;
+    var r = rec['trang' + page];
+    return (r && typeof r === 'object') ? r : null;
+  }
+  function savedExam(n, page){
+    page = page || 1;
+    var rec = pageRecord(loadStore(), n, page);
+    if (!rec || !Array.isArray(rec.picks)) return null;
+    if (rec.picks.length !== examTotal(EXAMS[n], page)) return null;
     return rec;
   }
-  function examStatus(n){
-    var rec = savedExam(n);
-    var t = examTotal(EXAMS[n]);
+  function examStatus(n, page){
+    page = page || 1;
+    var rec = savedExam(n, page);
+    var t = examTotal(EXAMS[n], page);
     if (!rec) return { done: 0, total: t, graded: false, score: null };
-    var done = rec.picks.filter(function(v){ return v !== null && v !== undefined; }).length;
+    var done = typeof rec.done === 'number' ? rec.done
+      : rec.picks.filter(function(v){ return v !== null && v !== undefined; }).length;
     return { done: done, total: t, graded: !!rec.graded,
              score: typeof rec.score === 'number' ? rec.score : null };
   }
@@ -390,28 +678,37 @@
     if (restoring || !currentExam) return;
     var store = loadStore();
     store.lastExam = currentExam;
-    store.exams[String(currentExam)] = {
+    store.lastPage = currentPage;
+    var old = store.exams[String(currentExam)];
+    var rec = { trang1: pageRecord(store, currentExam, 1),
+                trang2: pageRecord(store, currentExam, 2) };
+    rec['trang' + currentPage] = {
       picks: controllers.map(function(c){ return c.get(); }),
       graded: graded,
+      done: doneCount(),
       score: graded ? controllers.filter(function(c){ return c.correct(); }).length : null,
       updatedAt: Date.now()
     };
+    store.exams[String(currentExam)] = rec;
     saveStore(store);
     refreshMenuProgress();
   }
-  function clearProgress(n){
+  function clearProgress(n, page){
     var store = loadStore();
-    delete store.exams[String(n)];
+    var rec = { trang1: pageRecord(store, n, 1), trang2: pageRecord(store, n, 2) };
+    rec['trang' + (page || 1)] = null;
+    store.exams[String(n)] = rec;
     saveStore(store);
     refreshMenuProgress();
   }
-  function touchLastExam(n){
+  function touchLastExam(n, page){
     var store = loadStore();
     store.lastExam = n;
+    store.lastPage = page === 2 ? 2 : 1;
     saveStore(store);
   }
 
-  function total(){ return examTotal(EXAMS[currentExam]); }
+  function total(){ return examTotal(EXAMS[currentExam], currentPage); }
   function doneCount(){
     return controllers.filter(function(c){ return c.done(); }).length;
   }
@@ -428,14 +725,26 @@
   var padKeys = document.getElementById('padKeys');
   var padTitle = document.getElementById('padTitle');
 
-  function openPad(kind, setValue, anchorEl){
+  function openPad(kind, setValue, anchorEl, options){
     document.querySelectorAll('.blank.active,.node.active').forEach(function(b){
       b.classList.remove('active');
     });
     activePad = { set: setValue, el: anchorEl };
     anchorEl.classList.add('active');
     padKeys.innerHTML = '';
-    if (kind === 'sign'){
+    if (kind === 'op' || kind === 'ds' || kind === 'picknum'){
+      var keys = kind === 'op' ? ['+', '−'] : kind === 'ds' ? ['Đ', 'S'] : options;
+      padTitle.textContent = kind === 'op' ? 'Bé chọn dấu cộng hoặc dấu trừ nhé! ➕➖'
+        : kind === 'ds' ? 'Đúng chọn Đ, sai chọn S nhé! 👍'
+        : 'Bé chọn số đúng nhé! 🔢';
+      padKeys.className = 'pad-keys signs';
+      keys.forEach(function(v){
+        var k = el('button', 'key', String(v));
+        k.type = 'button';
+        k.addEventListener('click', function(){ setValue(v); closePad(); });
+        padKeys.appendChild(k);
+      });
+    } else if (kind === 'sign'){
       padTitle.textContent = 'Bé chọn dấu đúng nhé! ⚖️';
       padKeys.className = 'pad-keys signs';
       ['>', '<', '='].forEach(function(sign){
@@ -577,7 +886,8 @@
   }
 
   function renderFill(sec, card){
-    var grid = el('div', 'grid');
+    if (sec.picture) card.insertAdjacentHTML('beforeend', sectionPictureHTML(sec.picture));
+    var grid = el('div', 'grid' + (sec.wide ? ' one-col' : ''));
     card.appendChild(grid);
     sec.items.forEach(function(item){
       var pick = null;
@@ -603,13 +913,14 @@
       }
       blank.addEventListener('click', function(){
         if (graded) return;
-        openPad(sec.kind === 'sign' ? 'sign' : 'num', setValue, blank);
+        openPad(sec.kind || 'num', setValue, blank, sec.options);
       });
       controllers.push({
         get: function(){ return pick; },
         set: function(v){
-          var ok = sec.kind === 'sign'
-            ? ['>', '<', '='].indexOf(v) !== -1
+          var ok = sec.kind === 'sign' ? ['>', '<', '='].indexOf(v) !== -1
+            : sec.kind === 'ds' ? ['Đ', 'S'].indexOf(v) !== -1
+            : sec.kind === 'picknum' ? sec.options.indexOf(v) !== -1
             : (typeof v === 'number' && v >= 0 && v <= 10);
           pick = ok ? v : null;
           blank.textContent = pick === null ? '?' : String(pick);
@@ -644,81 +955,81 @@
   function renderChain(sec, card){
     var wrap = el('div', 'chain');
     card.appendChild(wrap);
-    var picks = sec.answers.map(function(){ return null; });
-    var nodes = [];
-
-    function opLabel(op){
-      return (op > 0 ? '+' + op : '−' + Math.abs(op));
-    }
-    function addOp(op){
-      wrap.appendChild(el('span', 'op', opLabel(op) + '<span class="arrow">→</span>'));
-    }
-    function fixedNode(value){
-      var n = el('div', 'node fixed' + (sec.icon === '⭐' ? ' star-node' : ''), String(value));
-      wrap.appendChild(n);
-    }
-    if (sec.icon) wrap.appendChild(el('span', 'chain-icon', sec.icon));
-    if (sec.start !== null && sec.start !== undefined) fixedNode(sec.start);
-
-    var gap = 0;
-    sec.answers.forEach(function(ans, i){
-      if (i > 0 || sec.start !== null && sec.start !== undefined) addOp(sec.ops[gap++]);
-      var node = el('button', 'node blank-node' + (sec.icon === '⭐' ? ' star-node' : ''), '?');
-      node.type = 'button';
-      node.setAttribute('aria-label', 'Ô trống ' + (i + 1) + ', chạm để chọn số');
-      wrap.appendChild(node);
-      nodes.push(node);
-      function setValue(v){
-        picks[i] = v;
-        node.textContent = v === null ? '?' : String(v);
-        node.classList.toggle('filled', v !== null);
-        updateProgress();
-        saveProgress();
-      }
-      node.addEventListener('click', function(){
-        if (graded) return;
-        openPad('num', setValue, node);
+    var nodes = sec.nodes || (function(){
+      var arr = [];
+      if (sec.start !== null && sec.start !== undefined) arr.push({ v: sec.start });
+      sec.answers.forEach(function(ans, i){
+        arr.push({ op: sec.ops[i], ans: ans });
       });
-      controllers.push({
-        get: function(){ return picks[i]; },
-        set: function(v){
-          picks[i] = (typeof v === 'number' && v >= 0 && v <= 10) ? v : null;
+      if (sec.end !== null && sec.end !== undefined){
+        arr.push({ op: sec.ops[sec.answers.length], v: sec.end });
+      }
+      return arr;
+    })();
+    var answers = nodes.filter(function(n){ return n.ans !== undefined; })
+      .map(function(n){ return n.ans; });
+    var picks = answers.map(function(){ return null; });
+    function opLabel(op){ return (op > 0 ? '+' + op : op < 0 ? '−' + Math.abs(op) : '+0'); }
+    if (sec.icon) wrap.appendChild(el('span', 'chain-icon', sec.icon));
+    var ai = 0;
+    nodes.forEach(function(n, ni){
+      if (ni > 0 && n.op !== undefined){
+        wrap.appendChild(el('span', 'op', opLabel(n.op) + '<span class="arrow">→</span>'));
+      }
+      if (n.ans === undefined){
+        wrap.appendChild(el('div', 'node fixed', String(n.v)));
+        return;
+      }
+      (function(i, ans){
+        var node = el('button', 'node blank-node', '?');
+        node.type = 'button';
+        node.setAttribute('aria-label', 'Ô trống ' + (i + 1) + ', chạm để chọn số');
+        wrap.appendChild(node);
+        function paint(){
           node.textContent = picks[i] === null ? '?' : String(picks[i]);
           node.classList.toggle('filled', picks[i] !== null);
-        },
-        done: function(){ return picks[i] !== null; },
-        correct: function(){ return picks[i] === ans; },
-        show: function(){
-          var ok = picks[i] === ans;
-          node.disabled = true;
-          node.classList.remove('filled', 'active');
-          node.classList.add(ok ? 'good' : 'bad');
-          if (picks[i] === null) node.textContent = '?';
-          node.title = ok ? 'Đúng rồi!' : 'Đáp án đúng: ' + ans;
-        },
-        reset: function(){
-          picks[i] = null;
-          node.disabled = false;
-          node.classList.remove('filled', 'good', 'bad', 'active');
-          node.textContent = '?';
-          node.title = '';
         }
-      });
+        node.addEventListener('click', function(){
+          if (graded) return;
+          openPad('num', function(v){
+            picks[i] = v; paint(); updateProgress(); saveProgress();
+          }, node);
+        });
+        controllers.push({
+          get: function(){ return picks[i]; },
+          set: function(v){
+            picks[i] = (typeof v === 'number' && v >= 0 && v <= 10) ? v : null;
+            paint();
+          },
+          done: function(){ return picks[i] !== null; },
+          correct: function(){ return picks[i] === ans; },
+          show: function(){
+            var ok = picks[i] === ans;
+            node.disabled = true;
+            node.classList.remove('filled', 'active');
+            node.classList.add(ok ? 'good' : 'bad');
+            if (picks[i] === null) node.textContent = '?';
+            node.title = ok ? 'Đúng rồi!' : 'Đáp án đúng: ' + ans;
+          },
+          reset: function(){
+            picks[i] = null;
+            node.disabled = false;
+            node.classList.remove('filled', 'good', 'bad', 'active');
+            node.textContent = '?';
+            node.title = '';
+          }
+        });
+      })(ai, n.ans);
+      ai++;
     });
-    if (sec.end !== null && sec.end !== undefined){
-      addOp(sec.ops[gap++]);
-      fixedNode(sec.end);
-    }
     var note = el('div', 'fix');
     note.style.display = 'none';
     wrap.appendChild(note);
-    card.dataset.chainNote = '1';
-    /* Dòng đáp án đúng của cả chuỗi hiện khi chấm (gắn vào controller cuối) */
     var last = controllers[controllers.length - 1];
     var lastShow = last.show;
     last.show = function(){
       lastShow();
-      var allOk = sec.answers.every(function(a, i){ return picks[i] === a; });
+      var allOk = answers.every(function(a, i){ return picks[i] === a; });
       note.style.display = 'block';
       note.className = allOk ? 'tick' : 'fix';
       note.style.cssText = 'display:block;flex-basis:100%;text-align:center;'
@@ -726,8 +1037,7 @@
         + (allOk ? 'var(--green-dark)' : 'var(--red)');
       note.textContent = allOk
         ? '✅ Cả chuỗi đúng hết, giỏi lắm!'
-        : '❌ Chuỗi đúng là: ' + sec.answers.join(' → ')
-          + (sec.end !== null && sec.end !== undefined ? ' → ' + sec.end : '');
+        : '❌ Các số còn thiếu đúng là: ' + answers.join(' → ');
     };
     var lastReset = last.reset;
     last.reset = function(){ lastReset(); note.style.display = 'none'; };
@@ -892,6 +1202,589 @@
     });
   }
 
+
+  /* ---------------- Hình Trang 2 (vẽ lại, đếm rõ) ---------------- */
+  function cubes7SVG(){
+    return '<svg class="cubes-svg" viewBox="0 0 340 230" role="img" aria-label="Hình xếp 7 khối lập phương">'
+      + cube(196, 96, 56, '#e5484d', '#ff8a8e', '#c22f34')
+      + cube(28, 140, 64, '#ffd93d', '#ffe98a', '#e6b800')
+      + cube(28, 76, 64, '#e5484d', '#ff8a8e', '#c22f34')
+      + cube(28, 12, 64, '#35c26e', '#6fdc97', '#1f9d55')
+      + cube(92, 140, 64, '#e5484d', '#ff8a8e', '#c22f34')
+      + cube(156, 140, 64, '#ffd93d', '#ffe98a', '#e6b800')
+      + cube(220, 140, 64, '#2b8fd9', '#5db3ec', '#1c6fae')
+      + '</svg>';
+  }
+  function countShapesSVG(){
+    return '<div class="count-pictures">'
+      + '<svg class="shape-svg" viewBox="0 0 200 200" role="img" aria-label="Hình vuông lớn chia thành hai ô bên trái và một hình tam giác bên phải">'
+      + '<g fill="none" stroke="currentColor" stroke-width="4">'
+      + '<rect x="10" y="10" width="180" height="180"/>'
+      + '<line x1="100" y1="10" x2="100" y2="190"/>'
+      + '<line x1="10" y1="100" x2="100" y2="100"/>'
+      + '<line x1="100" y1="10" x2="190" y2="190"/>'
+      + '</g></svg>'
+      + cubes7SVG() + '</div>';
+  }
+  function trapezoidSVG(){
+    return '<svg class="shape-svg wide" viewBox="0 0 320 190" role="img" aria-label="Hình thang có các đoạn thẳng chia thành nhiều hình tam giác">'
+      + '<g fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round">'
+      + '<polygon points="20,15 300,15 275,175 45,175"/>'
+      + '<line x1="45" y1="175" x2="105" y2="15"/>'
+      + '<line x1="45" y1="175" x2="215" y2="15"/>'
+      + '<line x1="215" y1="15" x2="275" y2="175"/>'
+      + '</g></svg>';
+  }
+  function emojiPicture(kind){
+    var map = {
+      hedgehog: ['🦔🦔🦔🦔 &nbsp;·&nbsp; 🦊🦊🦊', '4 con nhím và 3 con cáo'],
+      melon: ['🍉🍉🍉 &nbsp;·&nbsp; <span class="rind">🍉🍉🍉</span>', '3 miếng dưa hấu còn nguyên và 3 vỏ dưa đã ăn'],
+      birds: ['🐦🐦🐦🐦<br>🌿🐤🐤🐤🐤', '4 con chim đang bay và 4 con chim trên cành'],
+      pigsPen: ['🐷🐷🐷 &nbsp;|&nbsp; 🐷', '3 con lợn trong chuồng và 1 con lợn ở ngoài'],
+      appleTree: ['🌳<br>🍎🍎🍎🍎🍎 &nbsp;·&nbsp; 🍎', '5 quả táo trên cây và 1 quả dưới gốc'],
+      bananas: ['🍌🍌🍌🍌<br><span class="peeled">🍌🍌🍌🍌</span>', '4 quả chuối nguyên và 4 quả chuối đã bóc vỏ'],
+      oranges: ['🍊🍊🍊🍊<br>🍊🍊🍊🍓🍓', '7 quả cam và 2 quả dâu']
+    };
+    var m = map[kind];
+    if (!m) return '';
+    return '<div class="picture-box emoji-pic" role="img" aria-label="' + m[1] + '">'
+      + '<div class="emoji-row">' + m[0] + '</div>'
+      + '<div class="pig-label">' + m[1] + '</div></div>';
+  }
+  function sectionPictureHTML(kind){
+    if (kind === 'countShapes1') return countShapesSVG();
+    if (kind === 'trapezoid') return '<div class="picture-box">' + trapezoidSVG() + '</div>';
+    return emojiPicture(kind);
+  }
+
+  /* ---------------- Render Trang 2 ---------------- */
+  function blankBtn(label){
+    var b = el('button', 'blank', '?');
+    b.type = 'button';
+    b.setAttribute('aria-label', label || 'Ô trống, chạm để chọn đáp án');
+    return b;
+  }
+  function fillController(box, blank, answers, kind, options){
+    var pick = null;
+    function valid(v){
+      if (kind === 'sign') return ['>', '<', '='].indexOf(v) !== -1;
+      if (kind === 'op') return ['+', '−'].indexOf(v) !== -1;
+      if (kind === 'ds') return ['Đ', 'S'].indexOf(v) !== -1;
+      if (kind === 'picknum') return options.indexOf(v) !== -1;
+      return typeof v === 'number' && v >= 0 && v <= 10;
+    }
+    function paint(){
+      blank.textContent = pick === null ? '?' : String(pick);
+      blank.classList.toggle('filled', pick !== null);
+    }
+    blank.addEventListener('click', function(){
+      if (graded) return;
+      openPad(kind || 'num', function(v){
+        pick = v; paint(); updateProgress(); saveProgress();
+      }, blank, options);
+    });
+    var ctrl = {
+      get: function(){ return pick; },
+      set: function(v){ pick = valid(v) ? v : null; paint(); },
+      done: function(){ return pick !== null; },
+      correct: function(){ return answers.indexOf(pick) !== -1; },
+      show: function(){
+        var ok = ctrl.correct();
+        if (box) box.classList.add(ok ? 'correct' : 'wrong');
+        blank.disabled = true;
+        blank.classList.remove('filled', 'active');
+        blank.classList.add(ok ? 'good' : 'bad');
+        if (pick === null) blank.textContent = '?';
+        if (box && !ok){
+          var fix = box.querySelector('.fix');
+          if (fix) fix.textContent = (pick === null ? '❌ Bé chưa điền. ' : '❌ Chưa đúng. ')
+            + 'Đáp án đúng: ' + answerText(answers);
+        }
+      },
+      reset: function(){
+        pick = null;
+        if (box) box.classList.remove('correct', 'wrong');
+        blank.disabled = false;
+        blank.classList.remove('filled', 'good', 'bad', 'active');
+        blank.textContent = '?';
+      }
+    };
+    controllers.push(ctrl);
+    return ctrl;
+  }
+
+  function renderMatchExpr(sec, card){
+    var hint = el('p', 'match-hint', 'Bé chạm vào một phép tính ở hàng trên nhé! 🐝');
+    card.appendChild(hint);
+    var leftWrap = el('div', 'match-row');
+    var rightWrap = el('div', 'match-row');
+    card.appendChild(leftWrap);
+    card.appendChild(rightWrap);
+    var picks = sec.left.map(function(){ return null; });
+    var selected = null;
+    var leftEls = [], rightEls = [];
+    function refresh(){
+      leftEls.forEach(function(e2, i){
+        e2.classList.toggle('selected', selected === i);
+        e2.classList.toggle('used', picks[i] !== null);
+        e2.querySelector('.match-pick').textContent = picks[i] === null
+          ? '' : '→ ' + sec.right[picks[i]];
+      });
+      rightEls.forEach(function(e2, i){
+        e2.classList.toggle('used', picks.indexOf(i) !== -1);
+      });
+      hint.textContent = selected === null
+        ? 'Bé chạm vào một phép tính ở hàng trên nhé! 🐝'
+        : 'Giờ bé chạm phép tính ở hàng dưới có kết quả giống nhau nhé! 🌸';
+    }
+    sec.left.forEach(function(text, i){
+      var b = el('button', 'match-item',
+        '<span class="match-eq">🐝 ' + text + '</span><span class="match-pick"></span>'
+        + '<span class="tick">✅ Đúng rồi!</span><span class="fix"></span>');
+      b.type = 'button';
+      b.addEventListener('click', function(){
+        if (graded) return;
+        selected = selected === i ? null : i;
+        refresh();
+      });
+      leftWrap.appendChild(b);
+      leftEls.push(b);
+      controllers.push({
+        get: function(){ return picks[i]; },
+        set: function(v){
+          picks[i] = (typeof v === 'number' && v >= 0 && v < sec.right.length) ? v : null;
+          refresh();
+        },
+        done: function(){ return picks[i] !== null; },
+        correct: function(){ return picks[i] === sec.answers[i]; },
+        show: function(){
+          var ok = picks[i] === sec.answers[i];
+          b.classList.remove('selected');
+          b.classList.add(ok ? 'correct' : 'wrong');
+          if (!ok) b.querySelector('.fix').textContent =
+            (picks[i] === null ? '❌ Bé chưa nối. ' : '❌ Chưa đúng. ')
+            + text + ' nối với ' + sec.right[sec.answers[i]];
+        },
+        reset: function(){
+          picks[i] = null; selected = null;
+          b.classList.remove('correct', 'wrong', 'selected');
+          refresh();
+        }
+      });
+    });
+    sec.right.forEach(function(text, i){
+      var b = el('button', 'match-item right', '🌸 ' + text);
+      b.type = 'button';
+      b.addEventListener('click', function(){
+        if (graded || selected === null) return;
+        var other = picks.indexOf(i);
+        if (other !== -1 && other !== selected) picks[other] = null;
+        picks[selected] = picks[selected] === i ? null : i;
+        selected = null;
+        refresh(); updateProgress(); saveProgress();
+      });
+      rightWrap.appendChild(b);
+      rightEls.push(b);
+    });
+    refresh();
+  }
+
+  function equationRow(accepts, labelHTML){
+    var box = el('div', 'item eq-item');
+    if (labelHTML) box.appendChild(el('div', 'eq-label', labelHTML));
+    var eq = el('div', 'eq');
+    box.appendChild(eq);
+    box.appendChild(el('div', 'tick', '✅ Đúng rồi!'));
+    box.appendChild(el('div', 'fix'));
+    var slots = [null, null, null, null];
+    var slotEls = [];
+    [0, 1, 2].forEach(function(si){
+      var blank = blankBtn('Ô trống, chạm để chọn ' + (si === 1 ? 'dấu' : 'số'));
+      eq.appendChild(blank);
+      slotEls.push(blank);
+      if (si < 2) eq.appendChild(el('span', 'eq-sep', si === 0 ? '' : '='));
+    });
+    var blank4 = blankBtn('Ô trống kết quả, chạm để chọn số');
+    eq.appendChild(blank4);
+    slotEls.push(blank4);
+    function paint(){
+      slotEls.forEach(function(b, i){
+        b.textContent = slots[i] === null ? '?' : String(slots[i]);
+        b.classList.toggle('filled', slots[i] !== null);
+      });
+    }
+    slotEls.forEach(function(blank, si){
+      blank.addEventListener('click', function(){
+        if (graded) return;
+        openPad(si === 1 ? 'op' : 'num', function(v){
+          slots[si] = v; paint(); updateProgress(); saveProgress();
+        }, blank);
+      });
+    });
+    function isValidEq(s){
+      return s.every(function(v){ return v !== null; })
+        && accepts.some(function(a){
+          return a[0] === s[0] && a[1] === s[1] && a[2] === s[2] && a[3] === s[3];
+        });
+    }
+    return {
+      box: box, slots: slots, slotEls: slotEls, paint: paint, isValidEq: isValidEq,
+      setSlots: function(v){
+        slots = [null, null, null, null];
+        if (Array.isArray(v)){
+          [0, 2, 3].forEach(function(i){
+            if (typeof v[i] === 'number' && v[i] >= 0 && v[i] <= 10) slots[i] = v[i];
+          });
+          if (v[1] === '+' || v[1] === '−') slots[1] = v[1];
+        }
+        paint();
+      },
+      getSlots: function(){ return slots.slice(); },
+      showState: function(ok, fixText){
+        box.classList.add(ok ? 'correct' : 'wrong');
+        slotEls.forEach(function(b){
+          b.disabled = true;
+          b.classList.remove('filled', 'active');
+          b.classList.add(ok ? 'good' : 'bad');
+        });
+        if (!ok) box.querySelector('.fix').textContent = fixText;
+      },
+      resetState: function(){
+        slots = [null, null, null, null];
+        box.classList.remove('correct', 'wrong');
+        slotEls.forEach(function(b){
+          b.disabled = false;
+          b.classList.remove('filled', 'good', 'bad', 'active');
+          b.textContent = '?';
+        });
+      }
+    };
+  }
+
+  function renderEquation(sec, card){
+    var grid = el('div', 'grid');
+    card.appendChild(grid);
+    sec.items.forEach(function(item){
+      var label = (item.picture ? sectionPictureHTML(item.picture) : '')
+        + (item.label ? '<div class="eq-caption">' + item.label + '</div>' : '');
+      var row = equationRow(item.accepts, label);
+      grid.appendChild(row.box);
+      controllers.push({
+        get: function(){ return row.getSlots(); },
+        set: function(v){ row.setSlots(v); },
+        done: function(){ return row.getSlots().every(function(v){ return v !== null; }); },
+        correct: function(){ return row.isValidEq(row.getSlots()); },
+        show: function(){
+          var ok = row.isValidEq(row.getSlots());
+          var ans = item.accepts.map(function(a){
+            return a[0] + ' ' + a[1] + ' ' + a[2] + ' = ' + a[3];
+          }).join(' hoặc ');
+          row.showState(ok, '❌ Chưa đúng. Phép tính đúng: ' + ans);
+        },
+        reset: function(){ row.resetState(); }
+      });
+    });
+  }
+
+  function renderMakeEq(sec, card){
+    var note = el('p', 'match-hint',
+      'Các thẻ: ' + sec.numbers.join(' · ') + ' · + · − &nbsp;—&nbsp; mỗi phép tính dùng đủ 3 số nhé!');
+    card.appendChild(note);
+    var grid = el('div', 'grid');
+    card.appendChild(grid);
+    var allAccepts = [];
+    sec.numbers.forEach(function(a){
+      sec.numbers.forEach(function(b){
+        if (a === b) return;
+        ['+', '−'].forEach(function(op){
+          var c = op === '+' ? a + b : a - b;
+          if (sec.numbers.indexOf(c) !== -1 && c !== a && c !== b) allAccepts.push([a, op, b, c]);
+        });
+      });
+    });
+    var rows = [];
+    for (var r = 0; r < sec.rows; r++){
+      (function(ri){
+        var row = equationRow(allAccepts, 'Phép tính ' + (ri + 1));
+        grid.appendChild(row.box);
+        rows.push(row);
+        controllers.push({
+          get: function(){ return row.getSlots(); },
+          set: function(v){ row.setSlots(v); },
+          done: function(){ return row.getSlots().every(function(v){ return v !== null; }); },
+          correct: function(){
+            if (!row.isValidEq(row.getSlots())) return false;
+            var key = row.getSlots().join('|');
+            for (var j = 0; j < ri; j++){
+              if (rows[j].getSlots().join('|') === key) return false;
+            }
+            return true;
+          },
+          show: function(){
+            var ok = this.correct();
+            var ans = allAccepts.map(function(a){
+              return a[0] + ' ' + a[1] + ' ' + a[2] + ' = ' + a[3];
+            }).join(' · ');
+            row.showState(ok, '❌ Chưa đúng hoặc bị trùng. Bốn phép tính đúng là: ' + ans);
+          },
+          reset: function(){ row.resetState(); }
+        });
+      })(r);
+    }
+  }
+
+  function renderOpsign(sec, card){
+    var grid = el('div', 'grid');
+    card.appendChild(grid);
+    sec.items.forEach(function(item){
+      var box = el('div', 'item');
+      var eq = el('div', 'eq');
+      box.appendChild(eq);
+      box.appendChild(el('div', 'tick', '✅ Đúng rồi!'));
+      box.appendChild(el('div', 'fix'));
+      grid.appendChild(box);
+      var blankIdx = 0;
+      item.tokens.forEach(function(tok){
+        if (tok === null){
+          var blank = blankBtn('Ô trống, chạm để chọn dấu cộng hoặc trừ');
+          eq.appendChild(blank);
+          fillController(box, blank, [item.answers[blankIdx]], 'op');
+          blankIdx++;
+        } else {
+          eq.appendChild(el('span', null, String(tok)));
+        }
+      });
+    });
+  }
+
+  function renderSort(sec, card){
+    sec.items.forEach(function(item){
+      var box = el('div', 'item sort-item');
+      box.appendChild(el('div', 'eq-label', item.label));
+      var slotsWrap = el('div', 'sort-slots');
+      var chipsWrap = el('div', 'sort-chips');
+      box.appendChild(slotsWrap);
+      box.appendChild(chipsWrap);
+      box.appendChild(el('div', 'tick', '✅ Đúng rồi!'));
+      box.appendChild(el('div', 'fix'));
+      card.appendChild(box);
+      var picks = [];
+      var slotEls = item.answer.map(function(){
+        var s = el('div', 'sort-slot', '·');
+        slotsWrap.appendChild(s);
+        return s;
+      });
+      var chipEls = {};
+      function paint(){
+        slotEls.forEach(function(s, i){
+          s.textContent = picks[i] === undefined ? '·' : String(picks[i]);
+          s.classList.toggle('filled', picks[i] !== undefined);
+        });
+        item.numbers.forEach(function(n){
+          chipEls[n].classList.toggle('used', picks.indexOf(n) !== -1);
+          chipEls[n].disabled = graded;
+        });
+      }
+      item.numbers.forEach(function(n){
+        var chip = el('button', 'sort-chip', String(n));
+        chip.type = 'button';
+        chip.setAttribute('aria-label', 'Số ' + n);
+        chip.addEventListener('click', function(){
+          if (graded) return;
+          var at = picks.indexOf(n);
+          if (at !== -1) picks.splice(at, 1);
+          else if (picks.length < item.answer.length) picks.push(n);
+          paint(); updateProgress(); saveProgress();
+        });
+        chipsWrap.appendChild(chip);
+        chipEls[n] = chip;
+      });
+      controllers.push({
+        get: function(){ return picks.slice(); },
+        set: function(v){
+          picks = [];
+          if (Array.isArray(v)){
+            v.forEach(function(n){
+              if (item.numbers.indexOf(n) !== -1 && picks.indexOf(n) === -1
+                  && picks.length < item.answer.length) picks.push(n);
+            });
+          }
+          paint();
+        },
+        done: function(){ return picks.length === item.answer.length; },
+        correct: function(){
+          return picks.length === item.answer.length
+            && picks.every(function(n, i){ return n === item.answer[i]; });
+        },
+        show: function(){
+          var ok = this.correct();
+          box.classList.add(ok ? 'correct' : 'wrong');
+          paint();
+          if (!ok) box.querySelector('.fix').textContent =
+            '❌ Chưa đúng. Thứ tự đúng là: ' + item.answer.join(' → ');
+        },
+        reset: function(){
+          picks = [];
+          box.classList.remove('correct', 'wrong');
+          paint();
+        }
+      });
+      paint();
+    });
+  }
+
+  function renderTower(sec, card){
+    var wrap = el('div', 'towers');
+    card.appendChild(wrap);
+    sec.towers.forEach(function(t){
+      var box = el('div', 'item tower-item');
+      wrap.appendChild(box);
+      var cells = {
+        top: t.top !== undefined ? t.top : null,
+        midL: t.mid ? t.mid[0] : null,
+        midR: t.mid ? t.mid[1] : null,
+        botL: t.bottom[0], botM: t.bottom[1], botR: t.bottom[2]
+      };
+      var blankEls = {};
+      function cellEl(key){
+        if (cells[key] !== null && cells[key] !== undefined){
+          return el('div', 'node fixed', String(cells[key]));
+        }
+        var b = el('button', 'node blank-node', '?');
+        b.type = 'button';
+        b.setAttribute('aria-label', 'Ô trống trong tháp số, chạm để chọn số');
+        blankEls[key] = b;
+        return b;
+      }
+      var topRow = el('div', 'tower-row');
+      topRow.appendChild(cellEl('top'));
+      var midRow = el('div', 'tower-row');
+      midRow.appendChild(cellEl('midL'));
+      midRow.appendChild(cellEl('midR'));
+      var botRow = el('div', 'tower-row');
+      botRow.appendChild(cellEl('botL'));
+      botRow.appendChild(cellEl('botM'));
+      botRow.appendChild(cellEl('botR'));
+      box.appendChild(topRow);
+      box.appendChild(midRow);
+      box.appendChild(botRow);
+      box.appendChild(el('div', 'tick', '✅ Đúng rồi!'));
+      box.appendChild(el('div', 'fix'));
+      t.order.forEach(function(key, i){
+        fillController(box, blankEls[key], [t.answers[i]], 'num');
+      });
+    });
+  }
+
+  function renderCross(sec, card){
+    var wrap = el('div', 'crosses');
+    card.appendChild(wrap);
+    sec.crosses.forEach(function(cross){
+      var box = el('div', 'item cross-item');
+      var table = el('div', 'cross-grid');
+      box.appendChild(table);
+      box.appendChild(el('div', 'tick', '✅ Đúng rồi!'));
+      box.appendChild(el('div', 'fix'));
+      wrap.appendChild(box);
+      var blanks = [];
+      cross.rows.forEach(function(row){
+        var rowEl = el('div', 'cross-row');
+        row.forEach(function(cell, ci){
+          if (cell === null){
+            var b = blankBtn('Ô trống trong ô chữ số, chạm để chọn số');
+            b.classList.add('cross-blank');
+            rowEl.appendChild(b);
+            blanks.push(b);
+          } else if (cell === '') {
+            rowEl.appendChild(el('span', 'cross-gap', ''));
+          } else {
+            var cellEl = el('span',
+              'cross-cell' + (['+', '−', '='].indexOf(cell) !== -1 ? ' op-cell' : ''),
+              String(cell));
+            rowEl.appendChild(cellEl);
+          }
+        });
+        table.appendChild(rowEl);
+      });
+      blanks.forEach(function(b, i){
+        fillController(box, b, [cross.answers[i]], 'num');
+      });
+    });
+  }
+
+  function renderStars(sec, card){
+    var grid = el('div', 'grid');
+    card.appendChild(grid);
+    var picks = sec.items.map(function(){ return null; });
+    var touched = false;
+    sec.items.forEach(function(item, i){
+      var box = el('button', 'item star-item',
+        '<span class="star">☆</span><span class="star-eq">' + item.expr + '</span>'
+        + '<span class="tick">✅ Đúng rồi!</span><span class="fix"></span>');
+      box.type = 'button';
+      box.setAttribute('aria-pressed', 'false');
+      grid.appendChild(box);
+      function paint(){
+        box.querySelector('.star').textContent = picks[i] ? '⭐' : '☆';
+        box.classList.toggle('selected', !!picks[i]);
+        box.setAttribute('aria-pressed', picks[i] ? 'true' : 'false');
+      }
+      box.addEventListener('click', function(){
+        if (graded) return;
+        touched = true;
+        picks[i] = picks[i] ? false : true;
+        paint(); updateProgress(); saveProgress();
+      });
+      controllers.push({
+        get: function(){ return picks[i]; },
+        set: function(v){
+          picks[i] = (v === true || v === false) ? v : null;
+          if (picks[i] !== null) touched = true;
+          paint();
+        },
+        done: function(){ return touched; },
+        correct: function(){ return !!picks[i] === item.answer; },
+        show: function(){
+          var ok = !!picks[i] === item.answer;
+          box.disabled = true;
+          box.classList.add(ok ? 'correct' : 'wrong');
+          if (!ok) box.querySelector('.fix').textContent = item.answer
+            ? '❌ Phép tính này đúng, bé cần tô sao.'
+            : '❌ Phép tính này sai, bé không tô sao.';
+        },
+        reset: function(){
+          picks[i] = null;
+          if (picks.every(function(v){ return v === null; })) touched = false;
+          box.disabled = false;
+          box.classList.remove('correct', 'wrong');
+          paint();
+        }
+      });
+      paint();
+    });
+  }
+
+  function renderSequence(sec, card){
+    var wrap = el('div', 'sequence');
+    card.appendChild(wrap);
+    var blankAt = {};
+    var ai = 0;
+    for (var i = 0; i < sec.length; i++){
+      if (sec.given[i] !== undefined){
+        wrap.appendChild(el('div', 'seq-cell fixed', String(sec.given[i])));
+      } else {
+        var box = el('div', 'seq-box');
+        var blank = blankBtn('Ô trống, chạm để chọn số');
+        blank.classList.add('seq-blank');
+        box.appendChild(blank);
+        box.appendChild(el('div', 'fix'));
+        wrap.appendChild(box);
+        fillController(box, blank, [sec.answers[ai]], 'num');
+        ai++;
+      }
+    }
+  }
+
   function renderSection(sec, num, sound, wrapId){
     var wrap = document.getElementById(wrapId);
     wrap.innerHTML = '';
@@ -899,8 +1792,18 @@
     wrap.appendChild(card);
     if (sec.type === 'fill') renderFill(sec, card);
     else if (sec.type === 'chain') renderChain(sec, card);
+    else if (sec.type === 'chains') sec.chains.forEach(function(c){ renderChain(c, card); });
     else if (sec.type === 'match') renderMatch(sec, card);
+    else if (sec.type === 'matchExpr') renderMatchExpr(sec, card);
     else if (sec.type === 'color') renderColor(sec, card);
+    else if (sec.type === 'equation') renderEquation(sec, card);
+    else if (sec.type === 'makeEq') renderMakeEq(sec, card);
+    else if (sec.type === 'opsign') renderOpsign(sec, card);
+    else if (sec.type === 'sort') renderSort(sec, card);
+    else if (sec.type === 'tower') renderTower(sec, card);
+    else if (sec.type === 'cross') renderCross(sec, card);
+    else if (sec.type === 'stars') renderStars(sec, card);
+    else if (sec.type === 'sequence') renderSequence(sec, card);
   }
 
   /* ---------------- Chấm điểm / làm lại ---------------- */
@@ -980,7 +1883,7 @@
   document.getElementById('againBtn').addEventListener('click', function(){
     graded = false;
     controllers.forEach(function(c){ c.reset(); });
-    if (currentExam) clearProgress(currentExam);
+    if (currentExam) clearProgress(currentExam, currentPage);
     document.getElementById('resultBox').classList.remove('show');
     updateProgress();
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -992,50 +1895,65 @@
   Object.keys(EXAMS).forEach(function(key){
     var n = Number(key);
     var a = el('a', null, '<span class="menu-name">Đề ' + n + '</span>'
-      + '<span class="menu-status" data-status="' + n + '"></span>');
+      + '<span class="menu-status" data-menu-status="' + n + '"></span>');
     a.href = '#de-' + n;
     a.dataset.exam = n;
     menuItems.appendChild(a);
 
-    var card = el('a', 'exam-card',
+    var card = el('div', 'exam-card',
       '<div class="icon">' + EXAM_ICONS[n] + '</div>'
       + '<div class="name">Toán – Số ' + n + '</div>'
-      + '<div class="meta">8 câu trắc nghiệm + 2 bài tự luận · '
-      + examTotal(EXAMS[n]) + ' ý</div>'
-      + '<div class="status" data-status="' + n + '"></div>');
-    card.href = '#de-' + n;
+      + '<div class="page-links">'
+      + '<a class="page-link" href="#de-' + n + '">📄 Trang 1'
+      + '<span class="status" data-status="' + n + '-1"></span></a>'
+      + '<a class="page-link" href="#de-' + n + '-trang-2">📄 Trang 2'
+      + '<span class="status" data-status="' + n + '-2"></span></a>'
+      + '</div>');
     examCards.appendChild(card);
   });
 
+  function statusText(st){
+    if (st.graded && st.score !== null) return '⭐ Đã chấm: ' + st.score + '/' + st.total;
+    if (st.done > 0) return '✏️ Đang làm dở ' + st.done + '/' + st.total;
+    return 'Chưa làm · ' + st.total + ' ý';
+  }
   function refreshMenuProgress(){
     Object.keys(EXAMS).forEach(function(key){
       var n = Number(key);
-      var st = examStatus(n);
-      var cardText, menuText;
-      if (st.graded && st.score !== null){
-        cardText = '⭐ Đã chấm điểm: ' + st.score + '/' + st.total;
-        menuText = '⭐ ' + st.score + '/' + st.total;
-      } else if (st.done > 0){
-        cardText = '✏️ Đang làm dở ' + st.done + '/' + st.total;
-        menuText = st.done + '/' + st.total;
-      } else {
-        cardText = 'Chưa làm';
-        menuText = '';
-      }
-      document.querySelectorAll('[data-status="' + n + '"]').forEach(function(elm){
-        elm.textContent = elm.classList.contains('menu-status') ? menuText : cardText;
-        elm.classList.toggle('has-progress', st.done > 0 || st.graded);
+      [1, 2].forEach(function(page){
+        var st = examStatus(n, page);
+        document.querySelectorAll('[data-status="' + n + '-' + page + '"]').forEach(function(elm){
+          elm.textContent = statusText(st);
+          elm.classList.toggle('has-progress', st.done > 0 || st.graded);
+        });
       });
+      var st1 = examStatus(n, 1), st2 = examStatus(n, 2);
+      function short(st){
+        if (st.graded && st.score !== null) return '⭐' + st.score + '/' + st.total;
+        if (st.done > 0) return st.done + '/' + st.total;
+        return '–';
+      }
+      document.querySelectorAll('[data-menu-status="' + n + '"]').forEach(function(elm){
+        elm.textContent = 'T1 ' + short(st1) + ' · T2 ' + short(st2);
+      });
+      if (n === currentExam){
+        document.querySelectorAll('[data-tab-status]').forEach(function(elm){
+          var page = Number(elm.dataset.tabStatus);
+          elm.textContent = statusText(examStatus(n, page));
+        });
+      }
     });
   }
 
   var greetBtn = document.getElementById('greetBtn');
   greetBtn.innerHTML = SPEAKER + '<span>Nghe cô giáo chào</span>';
-  greetBtn.addEventListener('click', function(){ playExam('chao', greetBtn); });
+  greetBtn.addEventListener('click', function(){
+    if (currentExam) playFile(EXAMS[currentExam].audio + 'chao.mp3', greetBtn);
+  });
 
   function showHome(){
     currentExam = null;
-    touchLastExam(null);
+    touchLastExam(null, 1);
     refreshMenuProgress();
     document.getElementById('homeView').hidden = false;
     document.getElementById('examView').hidden = true;
@@ -1045,32 +1963,65 @@
     window.scrollTo(0, 0);
   }
 
-  function showExam(n){
+  function showExam(n, page){
     var ex = EXAMS[n];
     if (!ex){ showHome(); return; }
+    page = page === 2 ? 2 : 1;
     currentExam = n;
-    currentAudio = ex.audio;
+    currentPage = page;
+    currentAudio = page === 2 ? ex.trang2.audio : ex.audio;
     graded = false;
     controllers = [];
     document.getElementById('homeView').hidden = true;
     document.getElementById('examView').hidden = false;
-    document.getElementById('examTitle').textContent = 'TOÁN – SỐ ' + n;
-    document.title = 'Ôn tập cuối học kì I – Toán số ' + n;
+    document.getElementById('examTitle').textContent =
+      'TOÁN – SỐ ' + n + ' · TRANG ' + page;
+    document.title = 'Ôn tập cuối học kì I – Toán số ' + n + ' trang ' + page;
     document.getElementById('resultBox').classList.remove('show');
     menuItems.querySelectorAll('a').forEach(function(a){
       a.classList.toggle('active', Number(a.dataset.exam) === n);
     });
-    renderMCQ(ex);
-    renderSection(ex.bai1, 1, 'bai1', 'bai1Wrap');
-    renderSection(ex.bai2, 2, 'bai2', 'bai2Wrap');
-    /* Khôi phục bài đang làm dở / kết quả đã chấm của đề này */
+    var tabs = document.getElementById('pageTabs');
+    tabs.innerHTML = '';
+    [1, 2].forEach(function(pg){
+      var t = el('a', 'page-tab' + (pg === page ? ' active' : ''),
+        '📄 Trang ' + pg + '<span class="tab-status" data-tab-status="' + pg + '"></span>');
+      t.href = pg === 1 ? '#de-' + n : '#de-' + n + '-trang-2';
+      tabs.appendChild(t);
+    });
+    var other = document.getElementById('otherPageLink');
+    other.href = page === 1 ? '#de-' + n + '-trang-2' : '#de-' + n;
+    other.textContent = page === 1 ? '📄 Làm tiếp Trang 2' : '📄 Về Trang 1';
+    document.getElementById('part1Wrap').hidden = page !== 1;
+    document.getElementById('part2Title').textContent = page === 1
+      ? 'PHẦN II: TỰ LUẬN' : 'PHẦN II: TỰ LUẬN (tiếp)';
+    var sectionsWrap = document.getElementById('sectionsWrap');
+    sectionsWrap.innerHTML = '';
+    if (page === 1){
+      renderMCQ(ex);
+      [ex.bai1, ex.bai2].forEach(function(sec, i){
+        var holder = el('div');
+        holder.id = 'secWrap' + i;
+        sectionsWrap.appendChild(holder);
+        renderSection(sec, i + 1, 'bai' + (i + 1), holder.id);
+      });
+    } else {
+      document.getElementById('mcqList').innerHTML = '';
+      ex.trang2.sections.forEach(function(sec, i){
+        var holder = el('div');
+        holder.id = 'secWrap' + i;
+        sectionsWrap.appendChild(holder);
+        renderSection(sec, sec.num, 'bai' + sec.num, holder.id);
+      });
+    }
+    /* Khôi phục bài đang làm dở / kết quả đã chấm của trang này */
     restoring = true;
-    var rec = savedExam(n);
+    var rec = savedExam(n, page);
     if (rec){
       controllers.forEach(function(c, i){ c.set(rec.picks[i]); });
     }
     restoring = false;
-    touchLastExam(n);
+    touchLastExam(n, page);
     updateProgress();
     if (rec && rec.graded) grade({ silent: true });
     refreshMenuProgress();
@@ -1078,21 +2029,30 @@
     window.scrollTo(0, 0);
   }
 
+  function parseHash(){
+    var m = /^#de-([1-9]\d*)(-trang-2)?$/.exec(location.hash || '');
+    if (m && EXAMS[Number(m[1])]) return { exam: Number(m[1]), page: m[2] ? 2 : 1 };
+    return null;
+  }
   function route(){
-    var m = /^#de-([1-9]\d*)$/.exec(location.hash || '');
-    if (m && EXAMS[Number(m[1])]) showExam(Number(m[1]));
+    var r = parseHash();
+    if (r) showExam(r.exam, r.page);
     else showHome();
   }
   window.addEventListener('hashchange', route);
   (function init(){
-    var m = /^#de-([1-9]\d*)$/.exec(location.hash || '');
-    if (m && EXAMS[Number(m[1])]){ showExam(Number(m[1])); return; }
+    var r = parseHash();
+    if (r){ showExam(r.exam, r.page); return; }
     if (!location.hash){
-      /* Load lại trang: quay về đề bé đang làm gần nhất */
-      var last = loadStore().lastExam;
-      if (last && EXAMS[last]){
-        try { history.replaceState(null, '', '#de-' + last); } catch (e) {}
-        showExam(last);
+      /* Load lại trang: quay về đề/trang bé đang làm gần nhất */
+      var store = loadStore();
+      if (store.lastExam && EXAMS[store.lastExam]){
+        var page = store.lastPage === 2 ? 2 : 1;
+        try {
+          history.replaceState(null, '',
+            '#de-' + store.lastExam + (page === 2 ? '-trang-2' : ''));
+        } catch (e) {}
+        showExam(store.lastExam, page);
         return;
       }
     }
