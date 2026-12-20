@@ -344,10 +344,72 @@
 
   /* ---------------- Trạng thái bài làm ---------------- */
   var currentExam = null;
-  var controllers = [];   /* mỗi ý một controller: {done(), correct(), show(), reset()} */
+  var controllers = [];   /* mỗi ý một controller: {done(), correct(), show(), reset(), get(), set()} */
   var mcqControllers = [];
   var graded = false;
   var activePad = null;   /* {set(value), el} */
+
+  /* ---------------- Lưu tiến trình trên máy (localStorage) ----------------
+     Bài làm tự lưu trên chính trình duyệt/máy của bé, không gửi lên server.
+     Key có version để sau này thêm trang 2 đổi cấu trúc không vỡ bài cũ. */
+  var STORAGE_KEY = 'ontap-progress-v1';
+  var restoring = false;
+
+  function loadStore(){
+    try {
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return { lastExam: null, exams: {} };
+      var data = JSON.parse(raw);
+      if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('bad');
+      if (!data.exams || typeof data.exams !== 'object' || Array.isArray(data.exams)) data.exams = {};
+      if (!EXAMS[data.lastExam]) data.lastExam = null;
+      return data;
+    } catch (e) {
+      return { lastExam: null, exams: {} };
+    }
+  }
+  function saveStore(store){
+    try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); }
+    catch (e) { /* trình duyệt chặn lưu: trang vẫn chạy, chỉ không nhớ bài */ }
+  }
+  function savedExam(n){
+    var rec = loadStore().exams[String(n)];
+    if (!rec || typeof rec !== 'object' || !Array.isArray(rec.picks)) return null;
+    if (rec.picks.length !== examTotal(EXAMS[n])) return null;
+    return rec;
+  }
+  function examStatus(n){
+    var rec = savedExam(n);
+    var t = examTotal(EXAMS[n]);
+    if (!rec) return { done: 0, total: t, graded: false, score: null };
+    var done = rec.picks.filter(function(v){ return v !== null && v !== undefined; }).length;
+    return { done: done, total: t, graded: !!rec.graded,
+             score: typeof rec.score === 'number' ? rec.score : null };
+  }
+  function saveProgress(){
+    if (restoring || !currentExam) return;
+    var store = loadStore();
+    store.lastExam = currentExam;
+    store.exams[String(currentExam)] = {
+      picks: controllers.map(function(c){ return c.get(); }),
+      graded: graded,
+      score: graded ? controllers.filter(function(c){ return c.correct(); }).length : null,
+      updatedAt: Date.now()
+    };
+    saveStore(store);
+    refreshMenuProgress();
+  }
+  function clearProgress(n){
+    var store = loadStore();
+    delete store.exams[String(n)];
+    saveStore(store);
+    refreshMenuProgress();
+  }
+  function touchLastExam(n){
+    var store = loadStore();
+    store.lastExam = n;
+    saveStore(store);
+  }
 
   function total(){ return examTotal(EXAMS[currentExam]); }
   function doneCount(){
@@ -448,6 +510,7 @@
             o.setAttribute('aria-pressed', i === oi ? 'true' : 'false');
           });
           updateProgress();
+          saveProgress();
         });
         opts.appendChild(b);
       });
@@ -456,6 +519,14 @@
       list.appendChild(card);
 
       var ctrl = {
+        get: function(){ return pick; },
+        set: function(v){
+          pick = (typeof v === 'number' && v >= 0 && v < q.opts.length) ? v : null;
+          opts.querySelectorAll('.opt').forEach(function(o, i){
+            o.classList.toggle('selected', i === pick);
+            o.setAttribute('aria-pressed', i === pick ? 'true' : 'false');
+          });
+        },
         done: function(){ return pick !== null; },
         correct: function(){ return pick === q.answer; },
         show: function(){
@@ -528,12 +599,22 @@
         blank.textContent = v === null ? '?' : String(v);
         blank.classList.toggle('filled', v !== null);
         updateProgress();
+        saveProgress();
       }
       blank.addEventListener('click', function(){
         if (graded) return;
         openPad(sec.kind === 'sign' ? 'sign' : 'num', setValue, blank);
       });
       controllers.push({
+        get: function(){ return pick; },
+        set: function(v){
+          var ok = sec.kind === 'sign'
+            ? ['>', '<', '='].indexOf(v) !== -1
+            : (typeof v === 'number' && v >= 0 && v <= 10);
+          pick = ok ? v : null;
+          blank.textContent = pick === null ? '?' : String(pick);
+          blank.classList.toggle('filled', pick !== null);
+        },
         done: function(){ return pick !== null; },
         correct: function(){ return item.answers.indexOf(pick) !== -1; },
         show: function(){
@@ -592,12 +673,19 @@
         node.textContent = v === null ? '?' : String(v);
         node.classList.toggle('filled', v !== null);
         updateProgress();
+        saveProgress();
       }
       node.addEventListener('click', function(){
         if (graded) return;
         openPad('num', setValue, node);
       });
       controllers.push({
+        get: function(){ return picks[i]; },
+        set: function(v){
+          picks[i] = (typeof v === 'number' && v >= 0 && v <= 10) ? v : null;
+          node.textContent = picks[i] === null ? '?' : String(picks[i]);
+          node.classList.toggle('filled', picks[i] !== null);
+        },
         done: function(){ return picks[i] !== null; },
         correct: function(){ return picks[i] === ans; },
         show: function(){
@@ -687,6 +775,7 @@
         selectedCar = null;
         refresh();
         updateProgress();
+        saveProgress();
       });
       stationsWrap.appendChild(st);
       stationEls[num] = st;
@@ -708,6 +797,11 @@
       carsWrap.appendChild(carEl);
       carEls.push(carEl);
       controllers.push({
+        get: function(){ return picks[i]; },
+        set: function(v){
+          picks[i] = sec.stations.indexOf(v) !== -1 ? v : null;
+          refresh();
+        },
         done: function(){ return picks[i] !== null; },
         correct: function(){ return picks[i] === car.answer; },
         show: function(){
@@ -768,9 +862,15 @@
         picks[i] = picks[i] === selected ? null : selected;
         cloud.style.background = picks[i] ? colorById[picks[i]].bg : '';
         updateProgress();
+        saveProgress();
       });
       cloudsWrap.appendChild(cloud);
       controllers.push({
+        get: function(){ return picks[i]; },
+        set: function(v){
+          picks[i] = colorById[v] ? v : null;
+          cloud.style.background = picks[i] ? colorById[picks[i]].bg : '';
+        },
         done: function(){ return picks[i] !== null; },
         correct: function(){ return picks[i] === item.answer; },
         show: function(){
@@ -835,7 +935,8 @@
     grade();
   });
 
-  function grade(){
+  function grade(opts){
+    opts = opts || {};
     graded = true;
     var score = 0;
     controllers.forEach(function(c){
@@ -866,16 +967,20 @@
     document.getElementById('resultMsg').textContent = msg;
     resultBox.classList.add('show');
     updateProgress();
-    playShared('cham-diem');
-    afterSound = sound;
-    setTimeout(function(){
-      resultBox.scrollIntoView({ behavior:'smooth', block:'center' });
-    }, 80);
+    saveProgress();
+    if (!opts.silent){
+      playShared('cham-diem');
+      afterSound = sound;
+      setTimeout(function(){
+        resultBox.scrollIntoView({ behavior:'smooth', block:'center' });
+      }, 80);
+    }
   }
 
   document.getElementById('againBtn').addEventListener('click', function(){
     graded = false;
     controllers.forEach(function(c){ c.reset(); });
+    if (currentExam) clearProgress(currentExam);
     document.getElementById('resultBox').classList.remove('show');
     updateProgress();
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -886,7 +991,8 @@
   var examCards = document.getElementById('examCards');
   Object.keys(EXAMS).forEach(function(key){
     var n = Number(key);
-    var a = el('a', null, 'Đề ' + n);
+    var a = el('a', null, '<span class="menu-name">Đề ' + n + '</span>'
+      + '<span class="menu-status" data-status="' + n + '"></span>');
     a.href = '#de-' + n;
     a.dataset.exam = n;
     menuItems.appendChild(a);
@@ -895,10 +1001,33 @@
       '<div class="icon">' + EXAM_ICONS[n] + '</div>'
       + '<div class="name">Toán – Số ' + n + '</div>'
       + '<div class="meta">8 câu trắc nghiệm + 2 bài tự luận · '
-      + examTotal(EXAMS[n]) + ' ý</div>');
+      + examTotal(EXAMS[n]) + ' ý</div>'
+      + '<div class="status" data-status="' + n + '"></div>');
     card.href = '#de-' + n;
     examCards.appendChild(card);
   });
+
+  function refreshMenuProgress(){
+    Object.keys(EXAMS).forEach(function(key){
+      var n = Number(key);
+      var st = examStatus(n);
+      var cardText, menuText;
+      if (st.graded && st.score !== null){
+        cardText = '⭐ Đã chấm điểm: ' + st.score + '/' + st.total;
+        menuText = '⭐ ' + st.score + '/' + st.total;
+      } else if (st.done > 0){
+        cardText = '✏️ Đang làm dở ' + st.done + '/' + st.total;
+        menuText = st.done + '/' + st.total;
+      } else {
+        cardText = 'Chưa làm';
+        menuText = '';
+      }
+      document.querySelectorAll('[data-status="' + n + '"]').forEach(function(elm){
+        elm.textContent = elm.classList.contains('menu-status') ? menuText : cardText;
+        elm.classList.toggle('has-progress', st.done > 0 || st.graded);
+      });
+    });
+  }
 
   var greetBtn = document.getElementById('greetBtn');
   greetBtn.innerHTML = SPEAKER + '<span>Nghe cô giáo chào</span>';
@@ -906,6 +1035,8 @@
 
   function showHome(){
     currentExam = null;
+    touchLastExam(null);
+    refreshMenuProgress();
     document.getElementById('homeView').hidden = false;
     document.getElementById('examView').hidden = true;
     document.title = 'Ôn tập cuối học kì I – Toán lớp 1';
@@ -932,7 +1063,17 @@
     renderMCQ(ex);
     renderSection(ex.bai1, 1, 'bai1', 'bai1Wrap');
     renderSection(ex.bai2, 2, 'bai2', 'bai2Wrap');
+    /* Khôi phục bài đang làm dở / kết quả đã chấm của đề này */
+    restoring = true;
+    var rec = savedExam(n);
+    if (rec){
+      controllers.forEach(function(c, i){ c.set(rec.picks[i]); });
+    }
+    restoring = false;
+    touchLastExam(n);
     updateProgress();
+    if (rec && rec.graded) grade({ silent: true });
+    refreshMenuProgress();
     closePad();
     window.scrollTo(0, 0);
   }
@@ -943,5 +1084,18 @@
     else showHome();
   }
   window.addEventListener('hashchange', route);
-  route();
+  (function init(){
+    var m = /^#de-([1-9]\d*)$/.exec(location.hash || '');
+    if (m && EXAMS[Number(m[1])]){ showExam(Number(m[1])); return; }
+    if (!location.hash){
+      /* Load lại trang: quay về đề bé đang làm gần nhất */
+      var last = loadStore().lastExam;
+      if (last && EXAMS[last]){
+        try { history.replaceState(null, '', '#de-' + last); } catch (e) {}
+        showExam(last);
+        return;
+      }
+    }
+    showHome();
+  })();
 })();

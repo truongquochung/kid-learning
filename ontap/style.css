@@ -442,3 +442,14 @@
 .cloud.wrong .cloud-fix{display:block}
 
 @media print{.menu,.exam-cards,.home-note{display:none!important}}
+
+/* ---------- Tiến trình đã lưu trên máy ---------- */
+.save-note{
+  text-align:center;font-size:.98rem;font-weight:800;color:var(--green-dark);
+  background:var(--yellow-soft);border:2px dashed var(--yellow);
+  border-radius:999px;padding:8px 16px;margin:14px auto 0;max-width:560px;
+}
+.exam-card .status{font-size:1.05rem;font-weight:900;color:var(--muted);margin-top:8px}
+.exam-card .status.has-progress{color:var(--green-dark)}
+.menu-items a .menu-name{display:block}
+.menu-items a .menu-status{display:block;font-size:.78rem;font-weight:900;opacity:.85;min-height:1em}
