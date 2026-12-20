@@ -14,7 +14,7 @@
     { text:'Phép tính phù hợp với hình bên là:', picture:'apples',
       opts:['2 + 4 = 6','4 + 2 = 6','6 − 2 = 4','4 − 2 = 2'], answer:2 },
     { text:'Các số lớn hơn 5 và bé hơn 9 là:',
-      opts:['5; 6; 7; 8','6; 7; 8','6; 7; 8; 9','5; 6; 7; 8'], answer:1, wide:true },
+      opts:['5; 6; 7; 8; 9','6; 7; 8','6; 7; 8; 9','5; 6; 7; 8'], answer:1, wide:true },
     { text:'Một đàn gà có 5 con gà con và 1 con gà mẹ. Hỏi đàn gà đó có tất cả bao nhiêu con?',
       picture:'chickens',
       opts:['4 con','5 con','6 con','7 con'], answer:2 },
