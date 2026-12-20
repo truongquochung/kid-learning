@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Ôn tập cuối học kì I – Toán số 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="sheet">
+  <header class="head">
+    <div class="stars" aria-hidden="true">⭐⭐⭐</div>
+    <h1>ÔN TẬP CUỐI HỌC KÌ I<br>TOÁN – SỐ 1</h1>
+    <p class="sub">Lớp 1 · Bé làm bài trực tiếp trên trang này nhé!</p>
+    <button class="greet" id="greetBtn" type="button"></button>
+  </header>
+
+  <div class="progress" aria-live="polite">
+    <span>Đã làm <span id="doneCount">0</span>/20</span>
+    <div class="bar"><div class="fill" id="progressFill"></div></div>
+    <span aria-hidden="true">⭐</span>
+  </div>
+
+  <h2 class="part">PHẦN I: TRẮC NGHIỆM</h2>
+  <p class="part-note">Khoanh vào chữ cái đứng trước câu trả lời đúng.<br>Bé chạm vào đáp án A, B, C hoặc D nhé!</p>
+  <div id="mcqList"></div>
+
+  <h2 class="part">PHẦN II: TỰ LUẬN</h2>
+
+  <section class="q" id="bai1Card">
+    <div class="q-top">
+      <div class="q-num">1</div>
+      <div class="q-text">Bài 1: Số?<br><span style="font-size:.82em;color:var(--muted)">Chạm vào ô trống rồi chọn số đúng.</span></div>
+      <button class="listen" type="button" data-sound="bai1"></button>
+    </div>
+    <div class="grid" id="bai1Grid"></div>
+  </section>
+
+  <section class="q" id="bai2Card">
+    <div class="q-top">
+      <div class="q-num">2</div>
+      <div class="q-text">Bài 2: Điền dấu &gt; ; &lt; ; = thích hợp vào ô trống.<br><span style="font-size:.82em;color:var(--muted)">Chạm vào ô trống rồi chọn dấu đúng.</span></div>
+      <button class="listen" type="button" data-sound="bai2"></button>
+    </div>
+    <div class="grid" id="bai2Grid"></div>
+  </section>
+
+  <div class="submit-zone">
+    <button class="submit" id="submitBtn" type="button">🌟 Nộp bài – Cô chấm điểm 🌟</button>
+    <div class="result" id="resultBox" aria-live="polite">
+      <div class="score" id="scoreText">⭐ 0/20</div>
+      <div class="star-row" id="starRow" aria-hidden="true"></div>
+      <p class="msg" id="resultMsg"></p>
+      <button class="again" id="againBtn" type="button">🔄 Làm lại từ đầu</button>
+    </div>
+  </div>
+</main>
+
+<div class="pad-backdrop" id="padBackdrop"></div>
+<div class="pad" id="pad" role="dialog" aria-modal="false" aria-label="Bàn phím chọn đáp án">
+  <div class="pad-inner">
+    <p class="pad-title" id="padTitle">Bé chọn số nhé!</p>
+    <div class="pad-keys nums" id="padKeys"></div>
+    <div class="pad-actions">
+      <button class="clear" id="padClear" type="button">⌫ Xóa ô này</button>
+      <button id="padClose" type="button">Đóng</button>
+    </div>
+  </div>
+</div>
+
+<div class="dialog-backdrop" id="dialogBackdrop">
+  <div class="dialog" role="alertdialog" aria-labelledby="dialogText">
+    <div class="face" aria-hidden="true">🤔</div>
+    <p id="dialogText"></p>
+    <div class="row">
+      <button class="go-back" id="dialogBack" type="button">Làm tiếp cho xong 💪</button>
+      <button class="go-submit" id="dialogSubmit" type="button">Vẫn nộp bài</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js" defer></script>
+</body>
+</html>
