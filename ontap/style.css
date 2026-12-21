@@ -593,3 +593,41 @@
 .star-item.correct .tick{display:block;color:var(--green-dark)}
 .star-item.wrong .fix{display:block;color:var(--red)}
 @media print{.page-tabs{display:none!important}}
+
+/* ---------- Tiếng Việt (Đề 6-10) ---------- */
+.menu-name small{display:block;font-size:.72rem;font-weight:900;opacity:.8}
+.reading-card{border-color:var(--blue)}
+.reading-title{text-align:center;font-family:"Baloo 2","Nunito",sans-serif;
+  font-size:clamp(1.5rem,5vw,2rem);margin:16px 0 8px;color:var(--green-dark)}
+.reading-text{font-size:clamp(1.3rem,4.6vw,1.6rem);font-weight:700;
+  line-height:1.65;margin:0 0 12px}
+.reading-source{text-align:right;font-size:1.1rem;font-weight:800;color:var(--muted);margin:0}
+.reading-note{background:var(--yellow-soft);border:3px dashed var(--yellow);
+  border-radius:16px;padding:12px 16px;font-size:1.12rem;font-weight:800;margin:14px 0 0}
+.opts.three{grid-template-columns:1fr}
+@media (min-width:640px){.opts.three{grid-template-columns:repeat(3,1fr)}}
+.blank.blank-text{width:auto;min-width:86px;padding:0 14px;font-size:1.5rem;
+  font-family:"Nunito",sans-serif}
+.grid.text-eq .eq{font-family:"Nunito",sans-serif;font-size:clamp(1.25rem,4.6vw,1.55rem);
+  flex-wrap:wrap;line-height:1.5}
+.pick-item .eq-label,.words-item .eq-label{font-size:clamp(1.2rem,4.4vw,1.45rem);
+  font-weight:800;line-height:1.45;margin-bottom:12px}
+.pick-opts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.pick-opt{background:var(--paper);border:3px solid var(--line);border-radius:999px;
+  padding:12px 22px;min-height:60px;font-size:clamp(1.2rem,4.6vw,1.45rem);font-weight:900}
+.pick-opt.selected{border-color:var(--orange);background:var(--yellow-soft)}
+.pick-opt.is-answer{border-color:var(--green);background:var(--green-soft)}
+.pick-opt.is-wrong-pick{border-color:var(--red);background:var(--red-soft)}
+.pick-opt:disabled{cursor:default;opacity:1}
+.words-item{margin-top:14px}
+.word-chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.word-chip{background:var(--paper);border:3px solid var(--line);border-radius:999px;
+  padding:12px 20px;min-height:60px;font-size:clamp(1.2rem,4.6vw,1.45rem);font-weight:900}
+.word-chip.selected{border-color:var(--orange);background:var(--yellow-soft)}
+.word-chip.is-answer{border-color:var(--green);background:var(--green-soft)}
+.word-chip.is-wrong-pick{border-color:var(--red);background:var(--red-soft)}
+.word-chip:disabled{cursor:default;opacity:1}
+.sentence-slots{flex-wrap:wrap}
+.sort-slot.word-slot{width:auto;min-width:64px;padding:0 14px;
+  font-family:"Nunito",sans-serif;font-size:1.35rem}
+.fix-step{font-size:1.08rem;font-weight:900;color:var(--muted);margin:12px 0 8px}

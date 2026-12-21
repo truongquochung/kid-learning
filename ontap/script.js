@@ -210,6 +210,336 @@
      Đáp án đã đối chiếu đề gốc; chỗ nhiều đáp án đúng thì answers
      chứa tất cả, không chấm oan.
      ================================================================ */
+  /* ================================================================
+     DỮ LIỆU TIẾNG VIỆT — Đề 6-10 = Tiếng Việt số 1-5 (trang 11-20 của
+     file 10 đề). Chép đúng đề gốc; bài viết tay/câu mở chuyển dạng
+     chạm (xếp thẻ từ, chọn thẻ câu/tiếng) giữ nguyên nội dung.
+     ================================================================ */
+  function tvExam(num, audio, reading, trang1, trang2){
+    return { subject:'Tiếng Việt', shortTitle:'Tiếng Việt số ' + num,
+      title:'TIẾNG VIỆT – SỐ ' + num, audio:audio, reading:reading,
+      part1Title:'I. Đọc thành tiếng', part2Title:'II. Bài tập',
+      trang1:{ sections:trang1 }, trang2:trang2 };
+  }
+  function mcqSec(questions){ return { type:'mcqList', questions:questions }; }
+
+  EXAMS[6] = tvExam(1, 'audio/de6/',
+    { title:'Ve và Kiến', source:'(Sưu tầm)', paragraphs:[
+      'Ve và Kiến cùng sống trên cây nhưng mỗi người một nết. Kiến chăm chỉ làm việc suốt ngày, còn Ve thì nhởn nhơ ca hát suốt mùa hè. Mùa đông đến, thức ăn khan hiếm, Ve đói đành tìm Kiến xin ăn. Kiến cho Ve ăn và khuyên: Ca hát là tốt nhưng cũng cần phải lao động.' ] },
+    [ mcqSec([
+      { text:'Bài đọc trên có mấy câu?', opts:['4 câu','5 câu','6 câu'], answer:0 },
+      { text:'Ve và Kiến cùng sống ở đâu?', opts:['Trong hang','Dưới gốc cây','Trên cây'], answer:2 },
+      { text:'Tính nết của Kiến như thế nào?', opts:['Lười biếng','Chăm chỉ','Cẩn thận'], answer:1 },
+      { text:'Tính nết của Ve như thế nào?', opts:['Lười biếng','Nhởn nhơ','Chăm chỉ'], answer:[0,1] },
+      { text:'Mùa đông đến, ai phải đi xin thức ăn?', opts:['Ve','Kiến','Cả hai bạn'], answer:0 },
+      { text:'Câu chuyện khuyên chúng ta điều gì?', wide:true,
+        opts:['Hãy vui chơi, ca hát vui vẻ.','Không cần phải làm việc, có thể đi xin thức ăn của người khác.','Biết vui chơi nhưng vẫn phải chăm lao động.'], answer:2 }
+    ]) ],
+    { audio:'audio/de6-trang2/', sections:[
+      { num:1, sound:'bai1', title:'Bài 1a. Điền vào chỗ chấm: ng hay ngh.',
+        hint:'Chạm vào ô trống rồi chọn thẻ đúng nhé! 🐻', type:'fill', kind:'pick', textEq:true, items:[
+        { before:'rau', after:'ót', options:['ng','ngh'], answers:['ng'] },
+        { before:'ngọt', after:'ào', options:['ng','ngh'], answers:['ng'] },
+        { before:'', after:'iêm túc', options:['ng','ngh'], answers:['ngh'] },
+        { before:'suy', after:'ĩ', options:['ng','ngh'], answers:['ngh'] },
+        { before:'', after:'ón tay', options:['ng','ngh'], answers:['ng'] },
+        { before:'', after:'ỉ', options:['ng','ngh'], answers:['ngh'] },
+        { before:'', after:'ơi', options:['ng','ngh'], answers:['ng'] } ] },
+      { num:1, sound:'bai1', title:'Bài 1b. Điền vào chỗ chấm: ch hay tr.',
+        hint:'Chạm vào ô trống rồi chọn thẻ đúng nhé! 🐻', type:'fill', kind:'pick', textEq:true, items:[
+        { before:'', after:'ữ viết', options:['ch','tr'], answers:['ch'] },
+        { before:'', after:'ia sẻ', options:['ch','tr'], answers:['ch'] },
+        { before:'cầu', after:'ượt', options:['ch','tr'], answers:['tr'] },
+        { before:'trò', after:'ơi', options:['ch','tr'], answers:['ch'] },
+        { before:'bóng', after:'uyền', options:['ch','tr'], answers:['ch'] },
+        { before:'', after:'ong suốt', options:['ch','tr'], answers:['tr'] } ] },
+      { num:1, sound:'bai1', title:'Bài 1c. Điền vào chỗ chấm: uôt hay ươt.',
+        hint:'Dấu thanh đã có sẵn trên ô trống, bé chọn vần đúng nhé! 🐻', type:'fill', kind:'pick', textEq:true, items:[
+        { before:'trắng m', after:'´', options:['uôt','ươt'], answers:['uôt'] },
+        { before:'tr', after:'̣ chân', options:['uôt','ươt'], answers:['ươt'] },
+        { before:'chải ch', after:'´', options:['uôt','ươt'], answers:['uôt'] },
+        { before:'con ch', after:'̣', options:['uôt','ươt'], answers:['uôt'] },
+        { before:'m', after:'̣ mà', options:['uôt','ươt'], answers:['ươt'] },
+        { before:'r', after:'̣ đuổi', options:['uôt','ươt'], answers:['ươt'] } ] },
+      { num:2, title:'Bài 2. Nối.', hint:'Chạm thẻ bên trái rồi chạm thẻ bên phải để ghép thành câu đúng nhé! 🚌',
+        type:'matchText', leftIcon:'', rightIcon:'',
+        hintLeft:'Bé chạm vào một thẻ bên trái nhé!', hintRight:'Giờ bé chạm thẻ bên phải ghép thành câu đúng nhé!',
+        left:['Chúng em chơi','Xe buýt','Mặt trăng','Chú chó'],
+        right:['rất vui.','khuất sau rặng tre làng.','chở đầy khách.','vẫy đuôi ngoe nguẩy.'],
+        answers:[0,2,1,3] },
+      { num:3, title:'Bài 3. Chọn từ ngữ thích hợp điền vào chỗ chấm để hoàn thiện các câu sau:',
+        hint:'Các thẻ từ: ấm áp · rập rờn · líu lo · trắng muốt. Chạm ô trống rồi chọn thẻ đúng nhé! 🦋',
+        type:'fill', kind:'pick', textEq:true, wide:true, items:[
+        { before:'Đàn bướm bay', after:'.', options:['ấm áp','rập rờn','líu lo','trắng muốt'], answers:['rập rờn'] },
+        { before:'Chú thỏ có bộ lông', after:'.', options:['ấm áp','rập rờn','líu lo','trắng muốt'], answers:['trắng muốt'] },
+        { before:'Lời ru của mẹ thật', after:'.', options:['ấm áp','rập rờn','líu lo','trắng muốt'], answers:['ấm áp'] },
+        { before:'Bầy chim hót', after:'trong vườn.', options:['ấm áp','rập rờn','líu lo','trắng muốt'], answers:['líu lo'] } ] },
+      { num:4, title:'Bài 4. Sắp xếp các từ ngữ thành câu.',
+        hint:'Chạm các thẻ từ theo đúng thứ tự để xếp thành câu nhé! 🌧️', type:'sortWords', items:[
+        { label:'a.', chips:['dạy','nhiều','Cô giáo','chúng em','điều hay.'], answers:[[2,0,3,1,4]] },
+        { label:'b.', chips:['như','Trời mưa','trút nước.'], answers:[[1,0,2]] } ] }
+    ] });
+
+  EXAMS[7] = tvExam(2, 'audio/de7/',
+    { title:'Giàn gấc nhà bà', source:'(Sưu tầm)', paragraphs:[
+      'Ngay bên sân nhà bà có một giàn gấc nhỏ, quả sai chi chít như đàn lợn con. Bà kể cho bé nghe, để có giàn gấc sai quả, hàng ngày bà chăm chút cẩn thận. Khi gấc chín, quả to, có màu đỏ. Bà làm các món ăn từ gấc rất ngon. Do đó, bé chỉ muốn về quê ăn món chè gấc thơm ngon do bà làm.' ] },
+    [ mcqSec([
+      { text:'Bài đọc trên có mấy câu?', opts:['4 câu','5 câu','6 câu'], answer:1 },
+      { text:'Giàn gấc nhà bà thế nào?', wide:true,
+        opts:['Quả sai chi chít như đàn lợn con.','Giàn gấc nhỏ, ít quả.','Giàn gấc nhỏ, nhiều quả màu xanh.'], answer:0 },
+      { text:'Để có giàn gấc sai trĩu quả, hàng ngày bà đã làm gì?', wide:true,
+        opts:['Bà chăm chút cẩn thận.','Bà tưới cho cây.','Bà tỉa lá cho cây.'], answer:0 },
+      { text:'Khi chín, quả gấc có màu gì?', opts:['Màu vàng','Màu xanh','Màu đỏ'], answer:2 },
+      { text:'Bà có thể làm gì từ gấc?', opts:['Trang trí nhà cửa','Làm nhiều món ngon','Làm thuốc'], answer:1 }
+    ]),
+      { num:6, sound:'cau6', title:'Câu 6. Tìm trong bài đọc tiếng có chứa vần: ăm / an / uôn.',
+        hint:'Chạm chọn tiếng đúng trong bài đọc nhé! 🍊', type:'words', items:[
+        { label:'Tiếng có chứa vần <b>ăm</b>:', countAnswers:true,
+          words:['chăm','làm','ăn','sân'], answers:[0] },
+        { label:'Tiếng có chứa vần <b>an</b> (chọn đủ 2 tiếng):', countAnswers:true,
+          words:['giàn','sân','đàn','hàng'], answers:[0,2] },
+        { label:'Tiếng có chứa vần <b>uôn</b>:', countAnswers:true,
+          words:['muốn','ngon','luôn','quê'], answers:[0] } ] }
+    ],
+    { audio:'audio/de7-trang2/', sections:[
+      { num:1, sound:'bai1', title:'Bài 1a. Điền vào chỗ chấm: uân hay uât.',
+        hint:'Dấu thanh đã có sẵn, bé chạm ô trống rồi chọn vần đúng nhé!', type:'fill', kind:'pick', textEq:true, items:[
+        { before:'mùa x', after:'', options:['uân','uât'], answers:['uân'] },
+        { before:'x', after:'´ bản', options:['uân','uât'], answers:['uât'] },
+        { before:'võ th', after:'̣', options:['uân','uât'], answers:['uât'] },
+        { before:'vi kh', after:'̉', options:['uân','uât'], answers:['uân'] },
+        { before:'h', after:'´ luyện', options:['uân','uât'], answers:['uân'] },
+        { before:'h', after:' chương', options:['uân','uât'], answers:['uân'] },
+        { before:'bất kh', after:'´', options:['uân','uât'], answers:['uât'] },
+        { before:'l', after:'̣ sư', options:['uân','uât'], answers:['uât'] } ] },
+      { num:1, sound:'bai1', title:'Bài 1b. Điền vào chỗ chấm: uyên hay uyêt.',
+        hint:'Dấu thanh đã có sẵn, bé chạm ô trống rồi chọn vần đúng nhé!', type:'fill', kind:'pick', textEq:true, items:[
+        { before:'t', after:'̣ vời', options:['uyên','uyêt'], answers:['uyêt'] },
+        { before:'kh', after:' bảo', options:['uyên','uyêt'], answers:['uyên'] },
+        { before:'lưu l', after:'´', options:['uyên','uyêt'], answers:['uyên'] },
+        { before:'xao x', after:'´', options:['uyên','uyêt'], answers:['uyên'] },
+        { before:'trăng kh', after:'´', options:['uyên','uyêt'], answers:['uyêt'] },
+        { before:'q', after:'´ định', options:['uyên','uyêt'], answers:['uyêt'] } ] },
+      { num:2, title:'Bài 2. Nối.', hint:'Chạm thẻ bên trái rồi chạm thẻ bên phải để ghép thành câu đúng nhé! 🍂',
+        type:'matchText', leftIcon:'', rightIcon:'',
+        hintLeft:'Bé chạm vào một thẻ bên trái nhé!', hintRight:'Giờ bé chạm thẻ bên phải ghép thành câu đúng nhé!',
+        left:['Mùa thu, thời tiết','Bác sĩ','Tà áo dài','Bản đồ Việt Nam'],
+        right:['đang khám bệnh.','thật mát mẻ.','hình chữ S.','bay thướt tha trong gió.'],
+        answers:[1,0,3,2] },
+      { num:3, title:'Bài 3. Khoanh vào các từ ngữ viết sai chính tả.',
+        hint:'Chạm chọn những từ viết sai nhé! Chọn đủ 5 từ sai. ✏️', type:'words', items:[
+        { label:'', countAnswers:true,
+          words:['long lanh','bông núa','thợ lặn','trùm nho','con châu','sắp xếp','quộn chỉ','con ciến','cành cây','bánh cuốn'],
+          answers:[1,3,4,6,7] } ] },
+      { num:4, title:'Bài 4. Sắp xếp các từ ngữ thành câu.',
+        hint:'Chạm các thẻ từ theo đúng thứ tự để xếp thành câu nhé! 🚲', type:'sortWords', items:[
+        { label:'a.', chips:['rất','Lớp học','yên lặng.'], answers:[[1,0,2]] },
+        { label:'b.', chips:['em','đi','Mùa hè,','thích','tắm biển.'], answers:[[2,0,3,1,4]] },
+        { label:'c.', chips:['xe đạp.','đi','biết','Nam'], answers:[[3,2,1,0]] } ] }
+    ] });
+
+  EXAMS[8] = tvExam(3, 'audio/de8/',
+    { title:'Ai gõ cửa?', source:'(Phạm Hải Lê)', paragraphs:[
+      'Một ngày yên ả<br>Bên cửa khép hờ<br>Bé ngồi đọc sách<br>Cún nằm ngủ mơ.',
+      'Nghe tiếng gõ cửa<br>Cún liền dạ thưa<br>Chạy ra chào khách<br>Chỉ thấy nắng trưa.',
+      'Lại nghe xịch cửa<br>Cún ngó ra ngay<br>Thì ra bạn gió<br>Mỉm cười nhận sai...' ] },
+    [ mcqSec([
+      { text:'Bạn nhỏ trong bài thơ đang làm gì?', opts:['Chơi với chú cún','Đọc sách','Nằm ngủ'], answer:1 } ]),
+      { num:2, sound:'cau2', title:'Câu 2. Nối từ ngữ ở cột A với từ ngữ ở cột B để tạo thành ý phù hợp với nội dung bài.',
+        hint:'Chạm thẻ cột A rồi chạm thẻ cột B nhé! 🐶', type:'matchText', leftIcon:'A · ', rightIcon:'B · ',
+        hintLeft:'Bé chạm vào một thẻ ở cột A nhé!', hintRight:'Giờ bé chạm thẻ ở cột B ghép thành ý đúng nhé!',
+        left:['Một ngày','Cún','Bé'],
+        right:['ngồi đọc sách.','yên ả','nằm ngủ mơ'],
+        answers:[1,2,0] },
+      mcqSec([
+      { label:'Câu 3', sound:'cau3', text:'Ai tạo ra tiếng xịch cửa?', opts:['Bạn gió','Nắng trưa','Cún'], answer:0 } ]),
+      { num:4, sound:'cau4', title:'Câu 4. Em hãy viết 1 câu nói về bạn Cún trong bài?',
+        hint:'Bé chạm chọn một câu đúng nói về bạn Cún nhé! 🐶', type:'pick', wide:true, items:[
+        { label:'', options:['Bạn Cún nằm ngủ mơ.','Bạn Cún đang đọc sách.','Bạn Cún bay trên trời.','Bạn Cún đi học cùng bé.'], answer:0 } ] },
+      { num:5, sound:'cau5', title:'Câu 5. Tìm trong bài đọc tiếng có chứa vần: ach / iêng.',
+        hint:'Chạm chọn tiếng đúng trong bài thơ nhé! 📖', type:'pick', wide:true, items:[
+        { label:'Tiếng có chứa vần <b>ach</b>:', options:['sách','khách','cửa','nắng'], answer:[0,1] },
+        { label:'Tiếng có chứa vần <b>iêng</b>:', options:['tiếng','gió','sách','mơ'], answer:0 } ] }
+    ],
+    { audio:'audio/de8-trang2/', sections:[
+      { num:1, title:'Bài 1. Điền tiếng có chứa vần ươi hay ươu thích hợp vào chỗ chấm.',
+        hint:'Nhìn tranh rồi chạm ô trống chọn tiếng đúng nhé! 🦒', type:'fill', kind:'pick', textEq:true, items:[
+        { before:'😊 tươi', after:'', options:['cười','hươu','rượu'], answers:['cười'] },
+        { before:'🦒', after:'cao cổ', options:['hươu','bưởi','cười'], answers:['hươu'] },
+        { before:'🍊 quả', after:'', options:['bưởi','hươu','tươi'], answers:['bưởi'] } ] },
+      { num:2, title:'Bài 2. Nối (theo mẫu).',
+        hint:'Mẫu: tiết — kiệm. Bé nối yêu và tiêu với tiếng đúng nhé! ☁️', type:'matchText',
+        leftIcon:'', rightIcon:'☁️ ',
+        hintLeft:'Bé chạm vào một tiếng bên trái nhé!', hintRight:'Giờ bé chạm đám mây đúng nhé!',
+        left:['yêu','tiêu'],
+        right:['vui','học','quý','nên','mến','chí','biểu','mây'],
+        answers:[[2,4],[5,6]] },
+      { num:3, title:'Bài 3. Điền oat hay oăt và dấu thanh thích hợp vào chỗ chấm.',
+        hint:'Chạm ô trống rồi chọn tiếng hoàn chỉnh đúng nhé!', type:'fill', kind:'pick', textEq:true, items:[
+        { before:'nhọn h', after:'', options:['hoắt','hoát'], answers:['hoắt'] },
+        { before:'rà s', after:'', options:['soát','soắt'], answers:['soát'] },
+        { before:'h', after:'hình', options:['hoạt','hoặt'], answers:['hoạt'] },
+        { before:'sinh h', after:'', options:['hoạt','hoặt'], answers:['hoạt'] },
+        { before:'bước ng', after:'', options:['ngoặt','ngoạt'], answers:['ngoặt'] },
+        { before:'th', after:'nạn', options:['thoát','thoắt'], answers:['thoát'] } ] },
+      { num:4, sound:'bai4', title:'Bài 4a. Điền vào chỗ trống: c hay k.',
+        hint:'Chạm ô trống rồi chọn chữ đúng nhé! 🐱', type:'fill', kind:'pick', textEq:true, items:[
+        { before:'đồng', after:'ỏ', options:['c','k'], answers:['c'] },
+        { before:'', after:'ẩn thận', options:['c','k'], answers:['c'] },
+        { before:'cái', after:'im', options:['c','k'], answers:['k'] },
+        { before:'ăn', after:'iêng', options:['c','k'], answers:['k'] } ] },
+      { num:4, sound:'bai4', title:'Bài 4b. Điền vào chỗ trống: iên hay yên.',
+        hint:'Chạm ô trống rồi chọn tiếng hoàn chỉnh đúng nhé! 🐦', type:'fill', kind:'pick', textEq:true, items:[
+        { before:'b', after:'mất', options:['iến','yến'], answers:['iến'] },
+        { before:'', after:'xe', options:['yên','iên'], answers:['yên'] },
+        { before:'h', after:'lành', options:['iền','yền'], answers:['iền'] },
+        { before:'chim', after:'', options:['yến','iến'], answers:['yến'] } ] },
+      { num:5, title:'Bài 5. Nối.', hint:'Chạm thẻ bên trái rồi chạm thẻ bên phải để ghép thành câu đúng nhé! 🐔',
+        type:'matchText', leftIcon:'', rightIcon:'',
+        hintLeft:'Bé chạm vào một thẻ bên trái nhé!', hintRight:'Giờ bé chạm thẻ bên phải ghép thành câu đúng nhé!',
+        left:['Gà con','Cây ổi nhà bà','Trong rừng'],
+        right:['sai trĩu quả.','cùng mẹ đi kiếm mồi.','có gấu, nai, thỏ, …'],
+        answers:[1,0,2] },
+      { num:6, title:'Bài 6. Sắp xếp các từ ngữ thành câu.',
+        hint:'Chạm các thẻ từ theo đúng thứ tự để xếp thành câu nhé! 🦔', type:'sortWords', items:[
+        { label:'a.', chips:['Nhím','là','thỏ','và','thân.','đôi bạn'],
+          answers:[[0,3,2,1,5,4],[2,3,0,1,5,4]] },
+        { label:'b.', chips:['Mẹ','em.','yêu thương','chăm sóc','và'],
+          answers:[[0,2,4,3,1],[0,3,4,2,1]] } ] }
+    ] });
+
+  EXAMS[9] = tvExam(4, 'audio/de9/',
+    { title:'Tình bạn', source:'(Sưu tầm)', paragraphs:[
+      'Trong khu rừng nọ, có một chú nai nhỏ. Ngày nào chú cũng chạy nhảy khắp cả cánh đồng. Một ngày nọ, chú giúp bạn thỏ nâu chạy khỏi cái bẫy sắc nhọn của bác thợ săn. Để cảm ơn nai, thỏ mời nai về nhà mình. Thế là, cả nai và thỏ sung sướng cùng nhau đi. Về đến nhà thỏ, thỏ mẹ cảm ơn nai vì đã giúp thỏ.' ] },
+    [ mcqSec([
+      { text:'Bài đọc trên có mấy câu?', opts:['5 câu','6 câu','7 câu'], answer:1 },
+      { text:'Hằng ngày, nai nhỏ thường làm gì?', wide:true,
+        opts:['Chạy nhảy khắp cả cánh đồng.','Chơi đùa cùng các bạn trong khu rừng.','Cùng mẹ đi kiếm thức ăn.'], answer:0 },
+      { text:'Bạn nào đã bị mắc bẫy của bác thợ săn?', opts:['Cáo','Hươu','Thỏ'], answer:2 },
+      { text:'Để cảm ơn nai đã cứu mình, thỏ đã làm gì?', wide:true,
+        opts:['Mua quà tặng nai','Tặng nai đồ ăn','Mời nai về nhà mình'], answer:2 },
+      { text:'Câu chuyện khuyên em điều gì?', wide:true,
+        opts:['Hãy đi chơi nhiều sẽ làm quen được nhiều bạn mới.','Phải biết giúp đỡ người khác khi gặp hoạn nạn, khó khăn.','Phải quen biết thật nhiều bạn.'], answer:1 }
+    ]),
+      { num:6, sound:'cau6', title:'Câu 6. Em hãy viết 1 câu nói lời cảm ơn khi được người khác giúp đỡ.',
+        hint:'Bé chạm chọn một câu cảm ơn đúng nhé! 💛', type:'pick', wide:true, items:[
+        { label:'', options:['Cảm ơn bạn đã giúp mình!','Bạn tránh ra đi!','Mình không cần bạn giúp đâu!','Bạn đi chỗ khác chơi đi!'], answer:0 } ] },
+      { num:7, sound:'cau7', title:'Câu 7. Tìm trong bài đọc tiếng có chứa vần "ung".',
+        hint:'Chạm chọn đủ 3 tiếng có chứa vần ung nhé! Cẩn thận vần ưng khác vần ung. 🦌', type:'words', items:[
+        { label:'', countAnswers:true,
+          words:['cũng','rừng','sung','cùng','thỏ','nai'], answers:[0,2,3] } ] }
+    ],
+    { audio:'audio/de9-trang2/', sections:[
+      { num:1, sound:'bai1', title:'Bài 1a. Điền vào chỗ chấm: c hay k.',
+        hint:'Chạm ô trống rồi chọn chữ đúng nhé!', type:'fill', kind:'pick', textEq:true, items:[
+        { before:'', after:'ột cờ', options:['c','k'], answers:['c'] },
+        { before:'', after:'ết bạn', options:['c','k'], answers:['k'] },
+        { before:'', after:'ú mèo', options:['c','k'], answers:['c'] },
+        { before:'xâu', after:'im', options:['c','k'], answers:['k'] } ] },
+      { num:1, sound:'bai1', title:'Bài 1b. Điền vào chỗ chấm: g hay gh.',
+        hint:'Chạm ô trống rồi chọn chữ đúng nhé!', type:'fill', kind:'pick', textEq:true, items:[
+        { before:'', after:'i chép', options:['g','gh'], answers:['gh'] },
+        { before:'', after:'ánh vác', options:['g','gh'], answers:['g'] },
+        { before:'gói', after:'ém', options:['g','gh'], answers:['gh'] },
+        { before:'', after:'ắn kết', options:['g','gh'], answers:['g'] } ] },
+      { num:1, sound:'bai1', title:'Bài 1c. Điền vào chỗ chấm: s hay x.',
+        hint:'Chạm ô trống rồi chọn chữ đúng nhé!', type:'fill', kind:'pick', textEq:true, items:[
+        { before:'', after:'a xôi', options:['s','x'], answers:['x'] },
+        { before:'', after:'iêng năng', options:['s','x'], answers:['s'] },
+        { before:'con', after:'ói', options:['s','x'], answers:['s'] },
+        { before:'', after:'ôi gấc', options:['s','x'], answers:['x'] } ] },
+      { num:2, title:'Bài 2. Điền tiếng thích hợp vào chỗ chấm để được từ ngữ phù hợp với tranh.',
+        hint:'Nhìn tranh rồi chạm ô trống chọn tiếng đúng nhé! 👓', type:'fill', kind:'pick', textEq:true, items:[
+        { before:'👓 cái', after:'', options:['kính','tính','đạp','chanh'], answers:['kính'] },
+        { before:'💻 máy', after:'', options:['kính','tính','đạp','chanh'], answers:['tính'] },
+        { before:'🚲 xe', after:'', options:['kính','tính','đạp','chanh'], answers:['đạp'] },
+        { before:'🍋 quả', after:'', options:['kính','tính','đạp','chanh'], answers:['chanh'] } ] },
+      { num:3, title:'Bài 3. Nối.', hint:'Chạm thẻ bên trái rồi chạm thẻ bên phải để ghép thành câu đúng nhé! 🦋',
+        type:'matchText', leftIcon:'', rightIcon:'',
+        hintLeft:'Bé chạm vào một thẻ bên trái nhé!', hintRight:'Giờ bé chạm thẻ bên phải ghép thành câu đúng nhé!',
+        left:['Hương cau','Những chú bướm','Tuyết rơi','Cây bàng'],
+        right:['trắng xóa mặt đường.','thơm thoang thoảng.','tỏa bóng mát.','bay lượn trong vườn hoa.'],
+        answers:[1,3,0,2] },
+      { num:4, title:'Bài 4. Điền tiếng có chứa vần ươc hay ươt thích hợp vào chỗ chấm.',
+        hint:'Chạm ô trống rồi chọn tiếng đúng nhé! 🐱', type:'fill', kind:'pick', textEq:true, wide:true, items:[
+        { before:'a. Cái', after:'dùng để chải tóc.', options:['lược','lượt'], answers:['lược'] },
+        { before:'b. Các bạn đang chơi cầu', after:'rất vui.', options:['trượt','trược'], answers:['trượt'] },
+        { before:'c. Em', after:'mơ trở thành lính cứu hỏa.', options:['ước','ướt'], answers:['ước'] },
+        { before:'d. Chú mèo con bị', after:'mưa.', options:['ướt','ước'], answers:['ướt'] } ] },
+      { num:5, title:'Bài 5. Sắp xếp các từ ngữ thành câu.',
+        hint:'Chạm các thẻ từ theo đúng thứ tự để xếp thành câu nhé! ✏️', type:'sortWords', items:[
+        { label:'a.', chips:['viết chữ','Chúng em','nắn nót.','thật'], answers:[[1,0,3,2]] },
+        { label:'b.', chips:['chăm chỉ','rất','học bài.','Bạn Lan'],
+          answers:[[3,1,0,2],[3,2,1,0]] },
+        { label:'c.', chips:['cả nhà','đi','Buổi tối,','dạo phố.'], answers:[[2,0,1,3]] } ] }
+    ] });
+
+  EXAMS[10] = tvExam(5, 'audio/de10/',
+    { title:'Mùa mưa rào', source:'(Câu chuyện của thiên nhiên)', paragraphs:[
+      'Buổi sáng mùa hè, mặt trời vừa mới mọc mà thời tiết đã oi bức, ngột ngạt. Đến gần trưa, trời nổi mây dông sầm sì, sau đó thì mưa ào ào như trút. Nhưng mưa rất nhanh tạnh, sau cơn mưa trời lại hửng sáng.',
+      'Bà nội nói với Tùng: “Đó là mưa rào. Mùa hè rất hay có mưa rào cháu ạ.”' ] },
+    [ mcqSec([
+      { text:'Thời tiết mùa hè thế nào?', opts:['Mát mẻ','Oi bức','Lạnh giá'], answer:1 },
+      { text:'Vào mùa hè thường hay có mưa gì?', opts:['Mưa rào','Mưa phùn','Mưa bóng mây'], answer:0 },
+      { text:'Cơn mưa rào mùa hè có đặc điểm gì?', wide:true,
+        opts:['Mưa to, rất lâu tạnh.','Mưa ào ào như trút nhưng nhanh tạnh.','Mưa ào ào như trút, kéo dài rất lâu.'], answer:1 }
+    ]),
+      { num:4, sound:'cau4', title:'Câu 4. Em hãy viết 1 câu có chứa tiếng "mưa".',
+        hint:'Bé chạm các thẻ từ theo thứ tự để xếp thành câu có tiếng mưa nhé! 🌧️', type:'sortWords', items:[
+        { label:'', chips:['Trời','đang','mưa','to.'], answers:[[0,1,2,3]] } ] },
+      { num:1, sound:'bai1', title:'Bài 1. Điền n hay l vào chỗ chấm và giải câu đố.',
+        hint:'Cầm chiếc cán bật …ên / Như …ấm xòe phía trên / Mẹ che mưa cho bé / Che …ắng, bé đừng quên. ☂️',
+        type:'fill', kind:'pick', textEq:true, wide:true, items:[
+        { before:'Cầm chiếc cán bật', after:'ên', options:['n','l'], answers:['l'] },
+        { before:'Như', after:'ấm xòe phía trên', options:['n','l'], answers:['n'] },
+        { before:'Che', after:'ắng, bé đừng quên', options:['n','l'], answers:['n'] },
+        { before:'Đó là cái', after:'.', options:['ô','dù','nón','áo mưa'], answers:['ô','dù'] } ] }
+    ],
+    { audio:'audio/de10-trang2/', sections:[
+      { num:2, sound:'bai2', title:'Bài 2a. Điền vào chỗ chấm: anh hay inh và dấu thanh.',
+        hint:'Chạm ô trống rồi chọn vần kèm dấu thanh đúng nhé!', type:'fill', kind:'pick', textEq:true, items:[
+        { before:'c', after:'cây', options:['ành','ính'], answers:['ành'] },
+        { before:'cửa k', after:'', options:['ính','ánh'], answers:['ính'] },
+        { before:'ch', after:'xác', options:['ính','ánh'], answers:['ính'] },
+        { before:'b', after:'nước', options:['ình','ành'], answers:['ình'] },
+        { before:'b', after:'chưng', options:['ánh','ính'], answers:['ánh'] },
+        { before:'h', after:'phúc', options:['ạnh','ịnh'], answers:['ạnh'] } ] },
+      { num:2, sound:'bai2', title:'Bài 2b. Điền vào chỗ chấm: oan hay oang.',
+        hint:'Dấu thanh đã có sẵn trên ô trống, bé chọn vần đúng nhé! ☁️', type:'fill', kind:'pick', textEq:true, items:[
+        { before:'áo ch', after:'̀', options:['oan','oang'], answers:['oang'] },
+        { before:'ng', after:'ngoãn', options:['oan','oang'], answers:['oan'] },
+        { before:'nước kh', after:'´', options:['oan','oang'], answers:['oang'] },
+        { before:'th', after:'´ mát', options:['oan','oang'], answers:['oang'] },
+        { before:'tính t', after:'´', options:['oan','oang'], answers:['oan'] } ] },
+      { num:3, title:'Bài 3. Chọn từ ngữ thích hợp điền vào chỗ chấm để hoàn thiện các câu sau:',
+        hint:'Các từ cho sẵn: hót · sơn ca · mật ong. Chạm ô trống rồi chọn từ đúng nhé! 🐦',
+        type:'fill', kind:'pick', textEq:true, wide:true, items:[
+        { before:'Trưa mùa hè, nắng vàng như', after:'.', options:['hót','sơn ca','mật ong'], answers:['mật ong'] },
+        { before:'Những chú chim', after:'đang nhảy nhót trên đồng lúa.', options:['hót','sơn ca','mật ong'], answers:['sơn ca'] },
+        { before:'Chúng cất tiếng', after:'lúc trầm lúc bổng.', options:['hót','sơn ca','mật ong'], answers:['hót'] } ] },
+      { num:4, title:'Bài 4. Gạch chân các tiếng viết sai rồi viết lại cho đúng.',
+        hint:'Chạm tiếng viết sai, rồi chọn cách viết đúng nhé! ✏️', type:'fixWord', items:[
+        { syllables:['quận','chỉ'], wrong:0, options:['cuộn','quận','cuồng'], answer:0 },
+        { syllables:['dại','sớm'], wrong:0, options:['dậy','dại','giậy'], answer:0 },
+        { syllables:['cây','che'], wrong:1, options:['tre','che','chè'], answer:0 },
+        { syllables:['quoanh','co'], wrong:0, options:['quanh','quoanh','quang'], answer:0 },
+        { syllables:['con','châu'], wrong:1, options:['trâu','châu','cháu'], answer:0 },
+        { syllables:['que','cem'], wrong:1, options:['kem','cem','kém'], answer:0 } ] },
+      { num:5, title:'Bài 5. Nối.', hint:'Chạm thẻ bên trái rồi chạm thẻ bên phải để ghép thành câu đúng nhé! 🐦',
+        type:'matchText', leftIcon:'', rightIcon:'',
+        hintLeft:'Bé chạm vào một thẻ bên trái nhé!', hintRight:'Giờ bé chạm thẻ bên phải ghép thành câu đúng nhé!',
+        left:['Bé luyện','Chú chim sâu','Những giọt sương','Những hàng cau'],
+        right:['viết chữ đẹp.','long lanh đọng trên lá.','thẳng tắp.','bé nhỏ nhưng rất có ích.'],
+        answers:[0,3,1,2] },
+      { num:6, title:'Bài 6. Sắp xếp các từ ngữ thành câu.',
+        hint:'Chạm các thẻ từ theo đúng thứ tự để xếp thành câu nhé! 🌈', type:'sortWords', items:[
+        { label:'a.', chips:['buộc','hai','cho bé','Mẹ','xinh.','bím tóc'],
+          answers:[[3,0,2,1,5,4]] },
+        { label:'b.', chips:['có','rực rỡ.','Cầu vồng','màu sắc','nhiều'],
+          answers:[[2,0,4,3,1]] } ] }
+    ] });
+
+
   var TRANG2 = {
     1: { audio:'audio/de1-trang2/', sections:[
       { num:3, title:'Bài 3: Nối phép tính có kết quả giống nhau. 🐝🌸',
@@ -474,6 +804,11 @@
     if (sec.type === 'tower') return sec.towers.reduce(function(s,t){ return s + t.answers.length; }, 0);
     if (sec.type === 'cross') return sec.crosses.reduce(function(s,c){ return s + c.answers.length; }, 0);
     if (sec.type === 'sequence') return sec.answers.length;
+    if (sec.type === 'matchText') return sec.left.length;
+    if (sec.type === 'words') return sec.items.reduce(function(sum, it){
+      return sum + (it.countAnswers ? it.answers.length : 1);
+    }, 0);
+    if (sec.type === 'mcqList') return sec.questions.length;
     if (sec.type === 'opsign') return sec.items.reduce(function(s,i){ return s + i.answers.length; }, 0);
     return sec.items.length;
   }
@@ -484,6 +819,9 @@
         return sum + sectionCount(sec);
       }, 0);
     }
+    if (ex.trang1) return ex.trang1.sections.reduce(function(sum, sec){
+      return sum + sectionCount(sec);
+    }, 0);
     return ex.mcq.length + sectionCount(ex.bai1) + sectionCount(ex.bai2);
   }
 
@@ -494,7 +832,12 @@
   }
 
   var LETTERS = ['A','B','C','D'];
-  var EXAM_ICONS = { 1:'🍎', 2:'🐸', 3:'🚗', 4:'🍿', 5:'⭐' };
+  var EXAM_ICONS = { 1:'🍎', 2:'🐸', 3:'🚗', 4:'🍿', 5:'⭐',
+    6:'🐜', 7:'🍊', 8:'🐶', 9:'🐰', 10:'🌧️' };
+  function examSubject(n){ return EXAMS[n].subject || 'Toán'; }
+  function examShortTitle(n){
+    return EXAMS[n].shortTitle || ('Toán – Số ' + n);
+  }
 
   /* ---------------- Audio: giọng cô giáo thu sẵn ---------------- */
   var player = new Audio();
@@ -732,10 +1075,11 @@
     activePad = { set: setValue, el: anchorEl };
     anchorEl.classList.add('active');
     padKeys.innerHTML = '';
-    if (kind === 'op' || kind === 'ds' || kind === 'picknum'){
+    if (kind === 'op' || kind === 'ds' || kind === 'picknum' || kind === 'pick'){
       var keys = kind === 'op' ? ['+', '−'] : kind === 'ds' ? ['Đ', 'S'] : options;
       padTitle.textContent = kind === 'op' ? 'Bé chọn dấu cộng hoặc dấu trừ nhé! ➕➖'
         : kind === 'ds' ? 'Đúng chọn Đ, sai chọn S nhé! 👍'
+        : kind === 'pick' ? 'Bé chọn đáp án đúng nhé! ✏️'
         : 'Bé chọn số đúng nhé! 🔢';
       padKeys.className = 'pad-keys signs';
       keys.forEach(function(v){
@@ -787,25 +1131,51 @@
     closePad();
   });
 
+  /* ---------------- Bài đọc Tiếng Việt ---------------- */
+  function renderReading(ex){
+    var wrap = document.getElementById('readingWrap');
+    wrap.innerHTML = '';
+    var card = el('section', 'q reading-card');
+    var top = el('div', 'q-top');
+    top.appendChild(el('div', 'q-num', '📖'));
+    top.appendChild(el('div', 'q-text', 'I. Đọc thành tiếng'));
+    var listen = el('button', 'listen');
+    listen.type = 'button';
+    wireListen(listen, 'bai-doc');
+    listen.querySelector('.listen-label').textContent = 'Nghe cô đọc';
+    top.appendChild(listen);
+    card.appendChild(top);
+    card.appendChild(el('h3', 'reading-title', ex.reading.title));
+    ex.reading.paragraphs.forEach(function(para){
+      card.appendChild(el('p', 'reading-text', para));
+    });
+    if (ex.reading.source)
+      card.appendChild(el('p', 'reading-source', ex.reading.source));
+    card.appendChild(el('p', 'reading-note',
+      '🌟 Bé đọc to bài này cho ba mẹ nghe nhé! Phần đọc thành tiếng không chấm điểm, bé trả lời các câu hỏi bên dưới.'));
+    wrap.appendChild(card);
+  }
+
   /* ---------------- Render trắc nghiệm ---------------- */
-  function renderMCQ(ex){
-    var list = document.getElementById('mcqList');
+  function renderMCQ(ex){ renderMCQInto({ questions: ex.mcq },
+      document.getElementById('mcqList')); }
+  function renderMCQInto(sec, list){
     list.innerHTML = '';
     mcqControllers = [];
-    ex.mcq.forEach(function(q, qi){
+    sec.questions.forEach(function(q, qi){
       var pick = null;
       var card = el('section', 'q');
       var top = el('div', 'q-top');
       top.appendChild(el('div', 'q-num', String(qi + 1)));
-      top.appendChild(el('div', 'q-text', 'Câu ' + (qi + 1) + ': ' + q.text));
+      top.appendChild(el('div', 'q-text', (q.label || ('Câu ' + (qi + 1))) + ': ' + q.text));
       var listen = el('button', 'listen');
       listen.type = 'button';
-      wireListen(listen, 'cau' + (qi + 1));
+      wireListen(listen, q.sound || ('cau' + (qi + 1)));
       top.appendChild(listen);
       card.appendChild(top);
       if (q.picture) card.insertAdjacentHTML('beforeend', pictureHTML(q.picture));
 
-      var opts = el('div', 'opts' + (q.wide ? ' wide' : ''));
+      var opts = el('div', 'opts' + (q.wide ? ' wide' : '') + (q.opts.length === 3 ? ' three' : ''));
       q.opts.forEach(function(text, oi){
         var b = el('button', 'opt');
         b.type = 'button';
@@ -837,20 +1207,22 @@
           });
         },
         done: function(){ return pick !== null; },
-        correct: function(){ return pick === q.answer; },
+        correct: function(){ return (Array.isArray(q.answer) ? q.answer : [q.answer]).indexOf(pick) !== -1; },
         show: function(){
           var ok = ctrl.correct();
           card.classList.add(ok ? 'correct' : 'wrong');
           card.querySelectorAll('.opt').forEach(function(o, oi){
             o.disabled = true;
             o.classList.remove('selected');
-            if (oi === q.answer) o.classList.add('is-answer');
+            if ((Array.isArray(q.answer) ? q.answer : [q.answer]).indexOf(oi) !== -1) o.classList.add('is-answer');
             else if (oi === pick) o.classList.add('is-wrong-pick');
           });
           card.querySelector('.verdict').textContent = ok
             ? '✅ Đúng rồi, giỏi lắm!'
             : (pick === null ? '❌ Bé chưa làm câu này. ' : '❌ Chưa đúng rồi. ')
-              + 'Đáp án đúng là ' + LETTERS[q.answer] + '. ' + stripTags(q.opts[q.answer]);
+              + 'Đáp án đúng là ' + (Array.isArray(q.answer) ? q.answer : [q.answer]).map(function(ai){
+                  return LETTERS[ai] + '. ' + stripTags(q.opts[ai]);
+                }).join(' hoặc ');
         },
         reset: function(){
           pick = null;
@@ -887,18 +1259,18 @@
 
   function renderFill(sec, card){
     if (sec.picture) card.insertAdjacentHTML('beforeend', sectionPictureHTML(sec.picture));
-    var grid = el('div', 'grid' + (sec.wide ? ' one-col' : ''));
+    var grid = el('div', 'grid' + (sec.wide ? ' one-col' : '') + (sec.textEq ? ' text-eq' : ''));
     card.appendChild(grid);
     sec.items.forEach(function(item){
       var pick = null;
       var box = el('div', 'item');
       var eq = el('div', 'eq');
-      if (item.before) eq.appendChild(el('span', null, item.before.replace(/ /g, '&nbsp;')));
-      var blank = el('button', 'blank', '?');
+      if (item.before) eq.appendChild(el('span', null, sec.textEq ? item.before : item.before.replace(/ /g, '&nbsp;')));
+      var blank = el('button', 'blank' + (sec.kind === 'pick' ? ' blank-text' : ''), '?');
       blank.type = 'button';
       blank.setAttribute('aria-label', 'Ô trống, chạm để chọn đáp án');
       eq.appendChild(blank);
-      if (item.after) eq.appendChild(el('span', null, item.after.replace(/ /g, '&nbsp;')));
+      if (item.after) eq.appendChild(el('span', null, sec.textEq ? item.after : item.after.replace(/ /g, '&nbsp;')));
       box.appendChild(eq);
       box.appendChild(el('div', 'tick', '✅ Đúng rồi!'));
       box.appendChild(el('div', 'fix'));
@@ -913,7 +1285,7 @@
       }
       blank.addEventListener('click', function(){
         if (graded) return;
-        openPad(sec.kind || 'num', setValue, blank, sec.options);
+        openPad(sec.kind || 'num', setValue, blank, item.options || sec.options);
       });
       controllers.push({
         get: function(){ return pick; },
@@ -921,6 +1293,7 @@
           var ok = sec.kind === 'sign' ? ['>', '<', '='].indexOf(v) !== -1
             : sec.kind === 'ds' ? ['Đ', 'S'].indexOf(v) !== -1
             : sec.kind === 'picknum' ? sec.options.indexOf(v) !== -1
+            : sec.kind === 'pick' ? (item.options || sec.options).indexOf(v) !== -1
             : (typeof v === 'number' && v >= 0 && v <= 10);
           pick = ok ? v : null;
           blank.textContent = pick === null ? '?' : String(pick);
@@ -1314,7 +1687,7 @@
   }
 
   function renderMatchExpr(sec, card){
-    var hint = el('p', 'match-hint', 'Bé chạm vào một phép tính ở hàng trên nhé! 🐝');
+    var hint = el('p', 'match-hint', sec.hintLeft || 'Bé chạm vào một phép tính ở hàng trên nhé! 🐝');
     card.appendChild(hint);
     var leftWrap = el('div', 'match-row');
     var rightWrap = el('div', 'match-row');
@@ -1335,11 +1708,11 @@
       });
       hint.textContent = selected === null
         ? 'Bé chạm vào một phép tính ở hàng trên nhé! 🐝'
-        : 'Giờ bé chạm phép tính ở hàng dưới có kết quả giống nhau nhé! 🌸';
+        : (sec.hintRight || 'Giờ bé chạm phép tính ở hàng dưới có kết quả giống nhau nhé! 🌸');
     }
     sec.left.forEach(function(text, i){
       var b = el('button', 'match-item',
-        '<span class="match-eq">🐝 ' + text + '</span><span class="match-pick"></span>'
+        '<span class="match-eq">' + (sec.leftIcon || '🐝 ') + text + '</span><span class="match-pick"></span>'
         + '<span class="tick">✅ Đúng rồi!</span><span class="fix"></span>');
       b.type = 'button';
       b.addEventListener('click', function(){
@@ -1356,14 +1729,14 @@
           refresh();
         },
         done: function(){ return picks[i] !== null; },
-        correct: function(){ return picks[i] === sec.answers[i]; },
+        correct: function(){ return (Array.isArray(sec.answers[i]) ? sec.answers[i] : [sec.answers[i]]).indexOf(picks[i]) !== -1; },
         show: function(){
-          var ok = picks[i] === sec.answers[i];
+          var ok = (Array.isArray(sec.answers[i]) ? sec.answers[i] : [sec.answers[i]]).indexOf(picks[i]) !== -1;
           b.classList.remove('selected');
           b.classList.add(ok ? 'correct' : 'wrong');
           if (!ok) b.querySelector('.fix').textContent =
             (picks[i] === null ? '❌ Bé chưa nối. ' : '❌ Chưa đúng. ')
-            + text + ' nối với ' + sec.right[sec.answers[i]];
+            + text + ' nối với ' + (Array.isArray(sec.answers[i]) ? sec.answers[i] : [sec.answers[i]]).map(function(ai){ return sec.right[ai]; }).join(' hoặc ');
         },
         reset: function(){
           picks[i] = null; selected = null;
@@ -1373,7 +1746,7 @@
       });
     });
     sec.right.forEach(function(text, i){
-      var b = el('button', 'match-item right', '🌸 ' + text);
+      var b = el('button', 'match-item right', (sec.rightIcon || '🌸 ') + text);
       b.type = 'button';
       b.addEventListener('click', function(){
         if (graded || selected === null) return;
@@ -1785,6 +2158,321 @@
     }
   }
 
+
+  /* ---------------- Tiếng Việt: chọn đáp án / chọn tiếng / xếp thẻ từ ---------------- */
+  function renderPick(sec, card){
+    var grid = el('div', 'grid' + (sec.wide ? ' one-col' : ''));
+    card.appendChild(grid);
+    sec.items.forEach(function(item){
+      var pick = null;
+      var box = el('div', 'item pick-item');
+      if (item.label) box.appendChild(el('div', 'eq-label', item.label));
+      var opts = el('div', 'pick-opts');
+      box.appendChild(opts);
+      box.appendChild(el('div', 'tick', '✅ Đúng rồi!'));
+      box.appendChild(el('div', 'fix'));
+      grid.appendChild(box);
+      var btns = item.options.map(function(text, oi){
+        var b = el('button', 'pick-opt', text);
+        b.type = 'button';
+        b.setAttribute('aria-pressed', 'false');
+        b.addEventListener('click', function(){
+          if (graded) return;
+          pick = pick === oi ? null : oi;
+          paint(); updateProgress(); saveProgress();
+        });
+        opts.appendChild(b);
+        return b;
+      });
+      function paint(){
+        btns.forEach(function(b, oi){
+          b.classList.toggle('selected', oi === pick);
+          b.setAttribute('aria-pressed', oi === pick ? 'true' : 'false');
+        });
+      }
+      function answers(){ return Array.isArray(item.answer) ? item.answer : [item.answer]; }
+      controllers.push({
+        get: function(){ return pick; },
+        set: function(v){
+          pick = (typeof v === 'number' && v >= 0 && v < item.options.length) ? v : null;
+          paint();
+        },
+        done: function(){ return pick !== null; },
+        correct: function(){ return answers().indexOf(pick) !== -1; },
+        show: function(){
+          var ok = answers().indexOf(pick) !== -1;
+          box.classList.add(ok ? 'correct' : 'wrong');
+          btns.forEach(function(b, oi){
+            b.disabled = true;
+            b.classList.remove('selected');
+            if (answers().indexOf(oi) !== -1) b.classList.add('is-answer');
+            else if (oi === pick) b.classList.add('is-wrong-pick');
+          });
+          if (!ok) box.querySelector('.fix').textContent =
+            (pick === null ? '❌ Bé chưa chọn. ' : '❌ Chưa đúng. ')
+            + 'Đáp án đúng: ' + answers().map(function(ai){ return stripTags(item.options[ai]); }).join(' hoặc ');
+        },
+        reset: function(){
+          pick = null;
+          box.classList.remove('correct', 'wrong');
+          btns.forEach(function(b){
+            b.disabled = false;
+            b.classList.remove('selected', 'is-answer', 'is-wrong-pick');
+          });
+          paint();
+        }
+      });
+    });
+  }
+
+  /* Chọn đúng tập hợp tiếng/từ (khoanh từ viết đúng, tìm tiếng chứa vần,
+     gạch chân tiếng viết sai): mỗi item một ý, chấm đúng khi chọn đủ và
+     không thừa. item: {label, words:[...], answers:[chỉ số đúng]} */
+  function renderWords(sec, card){
+    sec.items.forEach(function(item){
+      var picks = [];
+      var box = el('div', 'item words-item');
+      if (item.label) box.appendChild(el('div', 'eq-label', item.label));
+      var wrap = el('div', 'word-chips');
+      box.appendChild(wrap);
+      box.appendChild(el('div', 'tick', '✅ Đúng rồi!'));
+      box.appendChild(el('div', 'fix'));
+      card.appendChild(box);
+      var btns = item.words.map(function(word, wi){
+        var b = el('button', 'word-chip', word);
+        b.type = 'button';
+        b.setAttribute('aria-pressed', 'false');
+        b.addEventListener('click', function(){
+          if (graded) return;
+          var at = picks.indexOf(wi);
+          if (at !== -1) picks.splice(at, 1); else picks.push(wi);
+          paint(); updateProgress(); saveProgress();
+        });
+        wrap.appendChild(b);
+        return b;
+      });
+      function paint(){
+        btns.forEach(function(b, wi){
+          b.classList.toggle('selected', picks.indexOf(wi) !== -1);
+          b.setAttribute('aria-pressed', picks.indexOf(wi) !== -1 ? 'true' : 'false');
+        });
+      }
+      function isCorrect(){
+        return picks.length === item.answers.length
+          && item.answers.every(function(ai){ return picks.indexOf(ai) !== -1; });
+      }
+      var slots = item.countAnswers ? item.answers.length : 1;
+      for (var slot = 0; slot < slots; slot++)(function(slot){
+      controllers.push({
+        get: function(){ return picks.slice(); },
+        set: function(v){
+          picks = [];
+          if (Array.isArray(v)) v.forEach(function(wi){
+            if (typeof wi === 'number' && wi >= 0 && wi < item.words.length
+                && picks.indexOf(wi) === -1) picks.push(wi);
+          });
+          paint();
+        },
+        done: function(){ return item.countAnswers ? picks.length > slot : picks.length > 0; },
+        correct: function(){
+          if (!item.countAnswers) return isCorrect();
+          var noWrong = picks.every(function(wi){ return item.answers.indexOf(wi) !== -1; });
+          return noWrong && picks.indexOf(item.answers[slot]) !== -1;
+        },
+        show: function(){
+          var ok = isCorrect();
+          box.classList.add(ok ? 'correct' : 'wrong');
+          btns.forEach(function(b, wi){
+            b.disabled = true;
+            b.classList.remove('selected');
+            if (item.answers.indexOf(wi) !== -1) b.classList.add('is-answer');
+            else if (picks.indexOf(wi) !== -1) b.classList.add('is-wrong-pick');
+          });
+          if (!ok) box.querySelector('.fix').textContent =
+            (picks.length === 0 ? '❌ Bé chưa chọn. ' : '❌ Chưa đúng. ')
+            + 'Đáp án đúng: ' + item.answers.map(function(ai){ return stripTags(item.words[ai]); }).join(', ');
+        },
+        reset: function(){
+          picks = [];
+          box.classList.remove('correct', 'wrong');
+          btns.forEach(function(b){
+            b.disabled = false;
+            b.classList.remove('selected', 'is-answer', 'is-wrong-pick');
+          });
+          paint();
+        }
+      });
+      })(slot);
+    });
+  }
+
+  /* Gạch chân tiếng viết sai + chọn cách viết đúng (1 ý/từ):
+     item {label, syllables:[...], wrong:chỉ số tiếng sai,
+           options:[cách viết đúng...], answer:chỉ số đúng} */
+  function renderFixWord(sec, card){
+    var grid = el('div', 'grid' + (sec.wide ? ' one-col' : ''));
+    card.appendChild(grid);
+    sec.items.forEach(function(item){
+      var pickWrong = null, pickFix = null;
+      var box = el('div', 'item pick-item');
+      if (item.label) box.appendChild(el('div', 'eq-label', item.label));
+      box.appendChild(el('div', 'fix-step', '1. Chạm vào tiếng viết sai:'));
+      var sylWrap = el('div', 'pick-opts');
+      box.appendChild(sylWrap);
+      box.appendChild(el('div', 'fix-step', '2. Chọn cách viết đúng:'));
+      var optWrap = el('div', 'pick-opts');
+      box.appendChild(optWrap);
+      box.appendChild(el('div', 'tick', '✅ Đúng rồi!'));
+      box.appendChild(el('div', 'fix'));
+      grid.appendChild(box);
+      var sylBtns = item.syllables.map(function(word, wi){
+        var b = el('button', 'pick-opt', word);
+        b.type = 'button';
+        b.addEventListener('click', function(){
+          if (graded) return;
+          pickWrong = pickWrong === wi ? null : wi;
+          paint(); updateProgress(); saveProgress();
+        });
+        sylWrap.appendChild(b);
+        return b;
+      });
+      var optBtns = item.options.map(function(text, oi){
+        var b = el('button', 'pick-opt', text);
+        b.type = 'button';
+        b.addEventListener('click', function(){
+          if (graded) return;
+          pickFix = pickFix === oi ? null : oi;
+          paint(); updateProgress(); saveProgress();
+        });
+        optWrap.appendChild(b);
+        return b;
+      });
+      function paint(){
+        sylBtns.forEach(function(b, wi){ b.classList.toggle('selected', wi === pickWrong); });
+        optBtns.forEach(function(b, oi){ b.classList.toggle('selected', oi === pickFix); });
+      }
+      function isCorrect(){ return pickWrong === item.wrong && pickFix === item.answer; }
+      controllers.push({
+        get: function(){ return [pickWrong, pickFix]; },
+        set: function(v){
+          pickWrong = (Array.isArray(v) && typeof v[0] === 'number'
+            && v[0] >= 0 && v[0] < item.syllables.length) ? v[0] : null;
+          pickFix = (Array.isArray(v) && typeof v[1] === 'number'
+            && v[1] >= 0 && v[1] < item.options.length) ? v[1] : null;
+          paint();
+        },
+        done: function(){ return pickWrong !== null && pickFix !== null; },
+        correct: isCorrect,
+        show: function(){
+          var ok = isCorrect();
+          box.classList.add(ok ? 'correct' : 'wrong');
+          sylBtns.forEach(function(b, wi){
+            b.disabled = true; b.classList.remove('selected');
+            if (wi === item.wrong) b.classList.add('is-answer');
+            else if (wi === pickWrong) b.classList.add('is-wrong-pick');
+          });
+          optBtns.forEach(function(b, oi){
+            b.disabled = true; b.classList.remove('selected');
+            if (oi === item.answer) b.classList.add('is-answer');
+            else if (oi === pickFix) b.classList.add('is-wrong-pick');
+          });
+          if (!ok) box.querySelector('.fix').textContent =
+            '❌ Chưa đúng. Tiếng viết sai là “' + stripTags(item.syllables[item.wrong])
+            + '”, viết đúng là “' + stripTags(item.options[item.answer]) + '”.';
+        },
+        reset: function(){
+          pickWrong = null; pickFix = null;
+          box.classList.remove('correct', 'wrong');
+          sylBtns.concat(optBtns).forEach(function(b){
+            b.disabled = false;
+            b.classList.remove('selected', 'is-answer', 'is-wrong-pick');
+          });
+          paint();
+        }
+      });
+    });
+  }
+
+  /* Xếp thẻ từ thành câu: item {label, chips:[...], answers:[[chỉ số...],...]}
+     answers chứa mọi thứ tự câu hợp lệ. */
+  function renderSortWords(sec, card){
+    sec.items.forEach(function(item){
+      var picks = [];
+      var box = el('div', 'item sort-item');
+      if (item.label) box.appendChild(el('div', 'eq-label', item.label));
+      var slotsWrap = el('div', 'sort-slots sentence-slots');
+      var chipsWrap = el('div', 'sort-chips');
+      box.appendChild(slotsWrap);
+      box.appendChild(chipsWrap);
+      box.appendChild(el('div', 'tick', '✅ Đúng rồi!'));
+      box.appendChild(el('div', 'fix'));
+      card.appendChild(box);
+      var slotEls = item.chips.map(function(){
+        var sl = el('div', 'sort-slot word-slot', '·');
+        slotsWrap.appendChild(sl);
+        return sl;
+      });
+      var chipEls = item.chips.map(function(word, ci){
+        var chip = el('button', 'sort-chip word-chip', word);
+        chip.type = 'button';
+        chip.addEventListener('click', function(){
+          if (graded) return;
+          var at = picks.indexOf(ci);
+          if (at !== -1) picks.splice(at, 1);
+          else if (picks.length < item.chips.length) picks.push(ci);
+          paint(); updateProgress(); saveProgress();
+        });
+        chipsWrap.appendChild(chip);
+        return chip;
+      });
+      function paint(){
+        slotEls.forEach(function(sl, i){
+          sl.textContent = picks[i] === undefined ? '·' : stripTags(item.chips[picks[i]]);
+          sl.classList.toggle('filled', picks[i] !== undefined);
+        });
+        chipEls.forEach(function(chip, ci){
+          chip.classList.toggle('used', picks.indexOf(ci) !== -1);
+          chip.disabled = graded;
+        });
+      }
+      function isCorrect(){
+        return item.answers.some(function(ans){
+          return ans.length === picks.length
+            && ans.every(function(ci, i){ return picks[i] === ci; });
+        });
+      }
+      controllers.push({
+        get: function(){ return picks.slice(); },
+        set: function(v){
+          picks = [];
+          if (Array.isArray(v)) v.forEach(function(ci){
+            if (typeof ci === 'number' && ci >= 0 && ci < item.chips.length
+                && picks.indexOf(ci) === -1 && picks.length < item.chips.length) picks.push(ci);
+          });
+          paint();
+        },
+        done: function(){ return picks.length === item.chips.length; },
+        correct: isCorrect,
+        show: function(){
+          var ok = isCorrect();
+          box.classList.add(ok ? 'correct' : 'wrong');
+          paint();
+          if (!ok) box.querySelector('.fix').textContent =
+            '❌ Chưa đúng. Câu đúng là: '
+            + item.answers.map(function(ans){
+                return ans.map(function(ci){ return stripTags(item.chips[ci]); }).join(' ');
+              }).join(' / ');
+        },
+        reset: function(){
+          picks = [];
+          box.classList.remove('correct', 'wrong');
+          paint();
+        }
+      });
+      paint();
+    });
+  }
+
   function renderSection(sec, num, sound, wrapId){
     var wrap = document.getElementById(wrapId);
     wrap.innerHTML = '';
@@ -1804,6 +2492,11 @@
     else if (sec.type === 'cross') renderCross(sec, card);
     else if (sec.type === 'stars') renderStars(sec, card);
     else if (sec.type === 'sequence') renderSequence(sec, card);
+    else if (sec.type === 'pick') renderPick(sec, card);
+    else if (sec.type === 'words') renderWords(sec, card);
+    else if (sec.type === 'sortWords') renderSortWords(sec, card);
+    else if (sec.type === 'matchText') renderMatchExpr(sec, card);
+    else if (sec.type === 'fixWord') renderFixWord(sec, card);
   }
 
   /* ---------------- Chấm điểm / làm lại ---------------- */
@@ -1894,7 +2587,8 @@
   var examCards = document.getElementById('examCards');
   Object.keys(EXAMS).forEach(function(key){
     var n = Number(key);
-    var a = el('a', null, '<span class="menu-name">Đề ' + n + '</span>'
+    var a = el('a', null, '<span class="menu-name">Đề ' + n + '<small> '
+      + examSubject(n) + '</small></span>'
       + '<span class="menu-status" data-menu-status="' + n + '"></span>');
     a.href = '#de-' + n;
     a.dataset.exam = n;
@@ -1902,7 +2596,7 @@
 
     var card = el('div', 'exam-card',
       '<div class="icon">' + EXAM_ICONS[n] + '</div>'
-      + '<div class="name">Toán – Số ' + n + '</div>'
+      + '<div class="name">Đề ' + n + ' · ' + examShortTitle(n) + '</div>'
       + '<div class="page-links">'
       + '<a class="page-link" href="#de-' + n + '">📄 Trang 1'
       + '<span class="status" data-status="' + n + '-1"></span></a>'
@@ -1957,7 +2651,7 @@
     refreshMenuProgress();
     document.getElementById('homeView').hidden = false;
     document.getElementById('examView').hidden = true;
-    document.title = 'Ôn tập cuối học kì I – Toán lớp 1';
+    document.title = 'Ôn tập cuối học kì I – Toán và Tiếng Việt lớp 1';
     menuItems.querySelectorAll('a').forEach(function(a){ a.classList.remove('active'); });
     closePad();
     window.scrollTo(0, 0);
@@ -1975,8 +2669,9 @@
     document.getElementById('homeView').hidden = true;
     document.getElementById('examView').hidden = false;
     document.getElementById('examTitle').textContent =
-      'TOÁN – SỐ ' + n + ' · TRANG ' + page;
-    document.title = 'Ôn tập cuối học kì I – Toán số ' + n + ' trang ' + page;
+      (ex.title || ('TOÁN – SỐ ' + n)) + ' · TRANG ' + page;
+    document.title = 'Ôn tập cuối học kì I – Đề ' + n + ' ' + examShortTitle(n)
+      + ' trang ' + page;
     document.getElementById('resultBox').classList.remove('show');
     menuItems.querySelectorAll('a').forEach(function(a){
       a.classList.toggle('active', Number(a.dataset.exam) === n);
@@ -1992,12 +2687,28 @@
     var other = document.getElementById('otherPageLink');
     other.href = page === 1 ? '#de-' + n + '-trang-2' : '#de-' + n;
     other.textContent = page === 1 ? '📄 Làm tiếp Trang 2' : '📄 Về Trang 1';
-    document.getElementById('part1Wrap').hidden = page !== 1;
-    document.getElementById('part2Title').textContent = page === 1
-      ? 'PHẦN II: TỰ LUẬN' : 'PHẦN II: TỰ LUẬN (tiếp)';
+    document.getElementById('part1Wrap').hidden = page !== 1 || !!ex.trang1;
+    document.getElementById('readingWrap').hidden = !(page === 1 && ex.reading);
+    if (page === 1 && ex.reading) renderReading(ex);
+    document.getElementById('part2Title').textContent = page === 2
+      ? (ex.part2Title || 'PHẦN II: TỰ LUẬN (tiếp)')
+      : (ex.trang1 ? (ex.part1Title || 'I. Đọc thành tiếng') : 'PHẦN II: TỰ LUẬN');
     var sectionsWrap = document.getElementById('sectionsWrap');
     sectionsWrap.innerHTML = '';
-    if (page === 1){
+    if (page === 1 && ex.trang1){
+      document.getElementById('mcqList').innerHTML = '';
+      ex.trang1.sections.forEach(function(sec, i){
+        var holder = el('div');
+        holder.id = 'secWrap' + i;
+        sectionsWrap.appendChild(holder);
+        if (sec.type === 'mcqList'){
+          holder.innerHTML = '<div id="mcqListTV"></div>';
+          renderMCQInto(sec, document.getElementById('mcqListTV'));
+        } else {
+          renderSection(sec, sec.num, sec.sound || ('bai' + sec.num), holder.id);
+        }
+      });
+    } else if (page === 1){
       renderMCQ(ex);
       [ex.bai1, ex.bai2].forEach(function(sec, i){
         var holder = el('div');
