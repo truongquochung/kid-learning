@@ -312,6 +312,20 @@
 }
 .menu-items a.active{background:var(--green);border-color:var(--green-dark);color:#fff}
 .progress{top:86px}
+/* Menu thu gọn khi cuộn: chỉ còn thanh mỏng + nút hamburger */
+.menu-toggle{display:none}
+.menu.compact{border-radius:999px;padding:4px}
+.menu.compact .menu-home{width:44px;font-size:1.15rem}
+.menu.compact .menu-items{display:none}
+.menu.compact.open{flex-wrap:wrap;border-radius:28px}
+.menu.compact.open .menu-items{display:grid;flex-basis:100%}
+.menu.compact .menu-toggle{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:10px;
+  min-height:44px;border-radius:999px;border:3px solid var(--green);
+  background:var(--green);color:#fff;cursor:pointer;
+  font-family:"Baloo 2","Nunito",sans-serif;font-weight:800;font-size:1.05rem;
+}
+body.menu-compact .progress{top:64px}
 
 /* ---------- Màn hình chọn đề ---------- */
 .exam-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}

@@ -2584,6 +2584,36 @@
 
   /* ---------------- Menu + điều hướng hash ---------------- */
   var menuItems = document.getElementById('menuItems');
+  var menuNav = document.querySelector('.menu');
+  var menuToggle = document.getElementById('menuToggle');
+  var menuCurrent = document.getElementById('menuCurrent');
+  function setMenuCompact(compact){
+    menuNav.classList.toggle('compact', compact);
+    document.body.classList.toggle('menu-compact', compact);
+    if (!compact) menuNav.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', String(!compact || menuNav.classList.contains('open')));
+  }
+  menuToggle.addEventListener('click', function(){
+    menuNav.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(menuNav.classList.contains('open')));
+  });
+  menuItems.addEventListener('click', function(){ menuNav.classList.remove('open'); });
+  var menuTicking = false;
+  window.addEventListener('scroll', function(){
+    if (menuTicking) return;
+    menuTicking = true;
+    requestAnimationFrame(function(){
+      menuTicking = false;
+      var y = window.scrollY || 0;
+      if (y > 220) setMenuCompact(true);
+      else if (y < 80) setMenuCompact(false);
+    });
+  }, { passive: true });
+  function updateMenuCurrent(){
+    menuCurrent.textContent = currentExam
+      ? 'Đề ' + currentExam + ' · ' + examShortTitle(currentExam) + ' · Trang ' + currentPage
+      : 'Chọn đề';
+  }
   var examCards = document.getElementById('examCards');
   Object.keys(EXAMS).forEach(function(key){
     var n = Number(key);
@@ -2653,6 +2683,7 @@
     document.getElementById('examView').hidden = true;
     document.title = 'Ôn tập cuối học kì I – Toán và Tiếng Việt lớp 1';
     menuItems.querySelectorAll('a').forEach(function(a){ a.classList.remove('active'); });
+    updateMenuCurrent();
     closePad();
     window.scrollTo(0, 0);
   }
@@ -2676,6 +2707,7 @@
     menuItems.querySelectorAll('a').forEach(function(a){
       a.classList.toggle('active', Number(a.dataset.exam) === n);
     });
+    updateMenuCurrent();
     var tabs = document.getElementById('pageTabs');
     tabs.innerHTML = '';
     [1, 2].forEach(function(pg){
